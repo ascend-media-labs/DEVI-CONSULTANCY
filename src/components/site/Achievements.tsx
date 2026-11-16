@@ -5,35 +5,35 @@ const iconMap = [Calendar, Building, Trophy];
 
 export function Achievements() {
   return (
-    <section id="achievements" className="relative overflow-hidden bg-gradient-to-br from-[#166079] to-[#0c3f50] py-6 sm:py-8 lg:py-10 text-[#effaf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
+    <section id="achievements" className="relative overflow-hidden bg-gradient-to-br from-[#166079] to-[#0c3f50] py-3 sm:py-4 lg:py-5 text-[#effaf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] scroll-mt-20">
       {/* Subtle ambient lighting glows */}
       <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-[#bfe3e0]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-[#ecd0c3]/15 blur-3xl" />
 
       <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Side Heading Header */}
-        <div className="mb-4 sm:mb-5 flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 sm:gap-3">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <span className="text-xs font-bold uppercase tracking-[2px] text-[#ecd0c3]">
-              Our Track Record
-            </span>
-            <span className="text-[#ecd0c3]/70">·</span>
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl text-white tracking-tight">
+        <div className="mb-2.5 sm:mb-3">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#bfe3e0] bg-clip-text text-transparent">
               Our Achievements
             </h2>
+            <span className="text-[#ecd0c3] text-base sm:text-lg font-light">·</span>
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+              Milestones that speak
+            </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#cfe8e5] max-w-md">
+          <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5] max-w-2xl">
             Decades of dedicated service in building consultancy, structural stability, and infrastructure.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-3 sm:gap-7">
+        <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
           {achievements.map((item, idx) => {
             const Icon = iconMap[idx] || Trophy;
             return (
               <div
                 key={item.label}
-                className="card-glow-dark group relative flex flex-col items-center rounded-[28px] border border-white/20 bg-white/10 p-7 text-center backdrop-blur-md shadow-[0_16px_36px_rgba(0,0,0,0.2)] cursor-pointer"
+                className="card-glow-dark group relative flex flex-col items-center rounded-[24px] border border-white/20 bg-white/10 p-5 sm:p-6 text-center backdrop-blur-md shadow-[0_16px_36px_rgba(0,0,0,0.2)] cursor-pointer"
               >
                 <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-[#ecd0c3] mb-4">
                   <Icon size={24} />

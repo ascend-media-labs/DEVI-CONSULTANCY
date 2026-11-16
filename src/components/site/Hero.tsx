@@ -15,8 +15,8 @@ export function Hero() {
   const cur = slides[i]!;
 
   return (
-    <div id="home" className="relative mt-20">
-      <section className="relative min-h-[calc(100vh-5rem)] md:h-[calc(100vh-5rem)] md:max-h-[920px] flex flex-col justify-between overflow-hidden bg-[#0c3f50]">
+    <div id="home" className="relative mt-20 flex flex-col justify-between min-h-[calc(100dvh-5rem)] md:h-[calc(100dvh-5rem)] md:max-h-[1080px]">
+      <section className="relative flex-1 min-h-0 flex flex-col justify-between overflow-hidden bg-[#0c3f50] py-4 md:py-0">
         {/* Background slide images with ken-burns & Petrol gradient overlay */}
         {slides.map((s, idx) => (
           <div
@@ -44,7 +44,7 @@ export function Hero() {
         <div className="pointer-events-none absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-80 w-[600px] rounded-full bg-[#bfe3e0]/12 blur-3xl animate-pulse-glow" />
 
         {/* Centered Hero Content */}
-        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-2 sm:py-4 text-center sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 min-h-0 flex-col items-center justify-center px-4 py-2 sm:py-3 text-center sm:px-6 lg:px-8">
           <div key={i} className="flex flex-col items-center">
             {/* Eyebrow badge */}
             <p className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-[#bfe3e0]/30 bg-[#0c3f50]/80 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#bfe3e0] backdrop-blur-md sm:text-xs shadow-md">
@@ -53,7 +53,7 @@ export function Hero() {
             </p>
 
             {/* 2-Tone Headline */}
-            <h1 className="animate-fade-up mt-2 sm:mt-3 font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-white drop-shadow-md [animation-delay:120ms] leading-[1.15]">
+            <h1 className="animate-fade-up mt-2 sm:mt-2.5 font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-tight text-white drop-shadow-md [animation-delay:120ms] leading-[1.15]">
               {cur.titlePrefix}{" "}
               <span className="bg-gradient-to-r from-white via-[#bfe3e0] to-[#ecd0c3] bg-clip-text text-transparent drop-shadow-[0_2px_24px_rgba(191,227,224,0.4)]">
                 {cur.titleAccent}
@@ -61,12 +61,12 @@ export function Hero() {
             </h1>
 
             {/* Crisp, simple quote/tagline */}
-            <p className="animate-fade-up mt-2 sm:mt-2.5 max-w-2xl text-xs sm:text-sm lg:text-base font-normal leading-relaxed text-[#effaf8]/90 drop-shadow-sm [animation-delay:240ms]">
+            <p className="animate-fade-up mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm lg:text-[15px] font-normal leading-relaxed text-[#effaf8]/90 drop-shadow-sm [animation-delay:240ms]">
               {cur.quote}
             </p>
 
             {/* Action Buttons */}
-            <div className="animate-fade-up mt-3.5 sm:mt-4.5 flex flex-wrap items-center justify-center gap-3 [animation-delay:360ms] sm:gap-4">
+            <div className="animate-fade-up mt-3 sm:mt-3.5 flex flex-wrap items-center justify-center gap-3 [animation-delay:360ms] sm:gap-4">
               <Link
                 to="/contact"
                 className="btn-petrol !py-2.5 !px-6 text-xs sm:text-sm shadow-[0_6px_24px_rgba(12,63,80,0.5)] cursor-pointer"
@@ -84,7 +84,7 @@ export function Hero() {
             </div>
 
             {/* Centered Slide Dots under buttons */}
-            <div className="mt-3 sm:mt-3.5 flex items-center justify-center gap-2">
+            <div className="mt-2.5 sm:mt-3 flex items-center justify-center gap-2">
               {slides.map((_, idx) => (
                 <button
                   key={idx}
@@ -102,8 +102,8 @@ export function Hero() {
         </div>
 
         {/* Docked Bottom Stats Bar: 5 Glassmorphism Metric Cards */}
-        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pb-3 sm:pb-4 lg:pb-5 pt-1">
-          <div className="mx-auto grid w-full max-w-5xl xl:max-w-6xl grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-5 lg:gap-3 xl:gap-4">
+        <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 pb-2 sm:pb-3 lg:pb-3.5 pt-1 shrink-0">
+          <div className="mx-auto grid w-full max-w-5xl xl:max-w-6xl grid-cols-2 gap-2 sm:grid-cols-5 sm:gap-2.5 lg:gap-3 xl:gap-4">
             {heroStats.map((stat, idx) => (
               <div
                 key={idx}
@@ -124,25 +124,25 @@ export function Hero() {
       </section>
 
       {/* Trust Strip */}
-      <div className="bg-white border-y border-[#d3e4e2] py-4 shadow-xs">
-        <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 text-xs sm:text-sm font-semibold text-[#587078]">
-          <span className="inline-flex items-center gap-2">
+      <div className="shrink-0 bg-[#09222c] border-y border-[#1f4650] py-2 sm:py-2.5 shadow-md">
+        <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10 text-[11px] sm:text-xs lg:text-sm font-semibold text-[#ecd0c3] whitespace-nowrap overflow-x-auto no-scrollbar">
+          <span className="inline-flex items-center gap-1.5 sm:gap-2">
             <i className="not-italic text-[#cf9f8a]">◇</i>
             Founded 2000
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 sm:gap-2">
             <i className="not-italic text-[#cf9f8a]">◇</i>
             Karimnagar, Telangana
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 sm:gap-2">
             <i className="not-italic text-[#cf9f8a]">◇</i>
             IBBI Registered Valuer
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 sm:gap-2">
             <i className="not-italic text-[#cf9f8a]">◇</i>
             Turnkey Delivery
           </span>
-          <span className="inline-flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 sm:gap-2">
             <i className="not-italic text-[#cf9f8a]">◇</i>
             100% Structural Precision
           </span>

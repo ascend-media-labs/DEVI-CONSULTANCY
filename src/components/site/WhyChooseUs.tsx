@@ -28,36 +28,36 @@ const processSteps = [
 
 export function WhyChooseUs() {
   return (
-    <section id="why-us" className="bg-[#f3f8f7] py-6 sm:py-8 lg:py-10 overflow-hidden">
+    <section id="why-us" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 overflow-hidden scroll-mt-20 text-[#effaf8]">
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Section 1: Our Process */}
-        <div className="mb-4 sm:mb-5 flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 sm:gap-3">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <span className="text-xs font-bold uppercase tracking-[2px] text-[#cf9f8a]">
+        <div className="mb-2.5 sm:mb-3">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
               Our Process
-            </span>
-            <span className="text-[#cf9f8a]/70">·</span>
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl text-[#0f2e38] tracking-tight">
-              Simple, transparent, reliable
             </h2>
+            <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+              Simple, transparent, reliable
+            </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#587078] max-w-md">
+          <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5]/90 max-w-2xl">
             A structured four-step journey turning your architectural vision into reality.
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 sm:gap-7">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 sm:gap-5">
           {processSteps.map((s) => (
             <div
               key={s.step}
-              className="glass-card p-6 text-center rounded-[24px] hover:-translate-y-1.5 transition-all duration-300 shadow-[0_16px_36px_rgba(12,63,80,0.07)]"
+              className="p-4.5 sm:p-5.5 text-center rounded-[22px] hover:-translate-y-1.5 transition-all duration-300 bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)]"
             >
               {/* Number Circle in Rose Gradient */}
-              <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-full bg-gradient-to-b from-[#e8c4b3] to-[#cf9f8a] text-[#3a1f14] font-display text-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_18px_rgba(207,159,138,0.4)]">
+              <div className="mx-auto mb-3.5 grid h-12 w-12 sm:h-13 sm:w-13 place-items-center rounded-full bg-gradient-to-b from-[#e8c4b3] to-[#cf9f8a] text-[#3a1f14] font-display text-xl sm:text-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_18px_rgba(207,159,138,0.4)]">
                 {s.step}
               </div>
-              <h3 className="font-display text-xl text-[#0f2e38]">{s.title}</h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-[#587078] leading-relaxed">
+              <h3 className="font-display text-lg sm:text-xl text-white">{s.title}</h3>
+              <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5] leading-relaxed">
                 {s.desc}
               </p>
             </div>
@@ -65,21 +65,21 @@ export function WhyChooseUs() {
         </div>
 
         {/* Section 2: Why Choose Us Reasons Marquee */}
-        <div className="mt-5 sm:mt-6 lg:mt-7">
-          <div className="flex flex-wrap items-baseline gap-2 mb-3">
-            <span className="text-xs font-bold uppercase tracking-[2px] text-[#cf9f8a]">
+        <div className="mt-4 sm:mt-5">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mb-2 sm:mb-2.5">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
               Why Choose Us
-            </span>
-            <span className="text-[#cf9f8a]/70">·</span>
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl text-[#0f2e38] tracking-tight">
-              Committed to Quality, Precision &amp; Trust
             </h2>
+            <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+              Committed to Quality, Precision &amp; Trust
+            </span>
           </div>
 
           <div className="relative w-full overflow-hidden">
             {/* Edge fades */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f3f8f7] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f3f8f7] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0c3f50] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0c3f50] to-transparent" />
 
             <div className="flex animate-marquee-left hover:[animation-play-state:paused] gap-5 py-3">
               {[...whyChooseUs, ...whyChooseUs].map((item, idx) => {
@@ -87,13 +87,13 @@ export function WhyChooseUs() {
                 return (
                   <div
                     key={`${item.title}-${idx}`}
-                    className="glass-card w-[290px] shrink-0 p-5 rounded-[22px] shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                    className="w-[290px] shrink-0 p-5 rounded-[22px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:-translate-y-1 transition-all cursor-pointer"
                   >
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#e2f0ee] text-[#166079] mb-3">
+                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#16414b] text-[#ecd0c3] mb-3">
                       <Icon size={20} />
                     </div>
-                    <h3 className="font-display text-lg text-[#0f2e38]">{item.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#587078] text-justify">
+                    <h3 className="font-display text-lg text-white">{item.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#cfe8e5]/90 text-left">
                       {item.description}
                     </p>
                   </div>

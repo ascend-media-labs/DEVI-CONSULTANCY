@@ -3,53 +3,53 @@ import { testimonialsData } from "./data";
 
 export function Testimonials() {
   return (
-    <section id="testimonials" className="bg-[#f3f8f7] py-6 sm:py-8 lg:py-10 section-glow-ambient">
+    <section id="testimonials" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 section-glow-ambient scroll-mt-20 text-[#effaf8]">
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
         {/* Side Heading Header */}
-        <div className="mb-4 sm:mb-5 flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 sm:gap-3">
-          <div className="flex flex-wrap items-baseline gap-2">
-            <span className="text-xs font-bold uppercase tracking-[2px] text-[#cf9f8a]">
-              Client Feedback
-            </span>
-            <span className="text-[#cf9f8a]/70">·</span>
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl text-[#0f2e38] tracking-tight">
-              {testimonialsData.sectionTitle}
+        <div className="mb-2.5 sm:mb-3">
+          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+              Testimonials
             </h2>
+            <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+              {testimonialsData.sectionTitle}
+            </span>
           </div>
-          <p className="text-xs sm:text-sm text-[#587078] max-w-md">
+          <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5]/90 max-w-2xl">
             {testimonialsData.subtitle}
           </p>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
           {testimonialsData.list.map((item) => (
             <div
               key={item.id}
-              className="glass-card flex flex-col justify-between p-6 sm:p-7 rounded-[26px] hover:-translate-y-1.5 transition-all duration-300 shadow-[0_16px_36px_rgba(12,63,80,0.08)] cursor-pointer"
+              className="flex flex-col justify-between p-4.5 sm:p-5.5 rounded-[22px] hover:-translate-y-1.5 transition-all duration-300 bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] cursor-pointer"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex gap-1 text-[#cf9f8a]">
+                  <div className="flex gap-1 text-[#ecd0c3]">
                     {[...Array(item.rating)].map((_, i) => (
                       <Star key={i} size={16} fill="currentColor" stroke="none" />
                     ))}
                   </div>
-                  <Quote className="h-6 w-6 text-[#166079]/30" />
+                  <Quote className="h-6 w-6 text-[#ecd0c3]/40" />
                 </div>
-                <p className="text-sm leading-relaxed text-[#0f2e38] text-justify font-normal">
+                <p className="text-sm leading-relaxed text-[#effaf8] text-left font-normal">
                   "{item.quote}"
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center gap-3.5 border-t border-[#d3e4e2] pt-4">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#1a6c88] to-[#0c3f50] text-xs font-bold text-white shadow-xs">
+              <div className="mt-6 flex items-center gap-3.5 border-t border-[#1f4650] pt-4">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#1a6c88] to-[#0c3f50] text-xs font-bold text-[#ecd0c3] border border-[#cf9f8a]/30 shadow-xs">
                   {item.initials}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-display text-base text-[#0f2e38]">
+                  <p className="font-display text-base text-white">
                     {item.author}
                   </p>
-                  <p className="text-xs text-[#587078]">
+                  <p className="text-xs text-[#ecd0c3]">
                     {item.role}
                   </p>
                 </div>

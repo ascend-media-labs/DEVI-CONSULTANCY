@@ -60,6 +60,8 @@ export function Navbar() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [location.pathname]);
 
+  const visibleNavLinks = navLinks.filter((l) => l.id !== "testimonials");
+
   const isLinkActive = (l: (typeof navLinks)[number]) => {
     if (location.pathname === "/") {
       return activeSection === l.id;
@@ -71,11 +73,11 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-white/80 shadow-[0_10px_30px_rgba(12,63,80,0.08)] backdrop-blur-md border-b border-[#d3e4e2]"
-          : "bg-[#f3f8f7]/85 backdrop-blur-md border-b border-[#d3e4e2]/60"
+          ? "bg-[#09222c]/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl border-b border-[#1f4650]"
+          : "bg-[#0c3f50]/90 backdrop-blur-md border-b border-[#1f4650]/70"
       }`}
     >
-      <nav className="mx-auto flex h-20 w-full max-w-[1800px] items-center justify-between gap-1 sm:gap-2 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12">
+      <nav className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-6 xl:px-10">
         {/* Brand Logo & Name */}
         <Link
           to="/"
@@ -84,23 +86,23 @@ export function Navbar() {
           <div className="transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-md">
             <Logo className="h-10 w-10 sm:h-12 sm:w-12 xl:h-13 xl:w-13 rounded-full border border-white/60 shadow-xs" />
           </div>
-          <span className="font-display text-base font-normal tracking-[2px] text-[#0f2e38] uppercase whitespace-nowrap transition-colors duration-200 group-hover:text-[#166079] sm:text-lg lg:text-lg xl:text-xl">
-            Devi <i className="not-italic text-[#cf9f8a]">·</i> Consultancy
+          <span className="font-display text-base font-semibold tracking-wide text-white whitespace-nowrap transition-colors duration-200 group-hover:text-[#ecd0c3] sm:text-lg lg:text-xl">
+            Devi Consultancy
           </span>
         </Link>
 
         {/* Desktop Navigation Links */}
-        <ul className="hidden items-center gap-1 lg:flex xl:gap-2">
-          {navLinks.map((l) => {
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1.5">
+          {visibleNavLinks.map((l) => {
             const isActive = isLinkActive(l);
             return (
               <li key={l.id} className="shrink-0">
                 <Link
                   to={l.path}
-                  className={`inline-flex items-center rounded-full px-2.5 py-1.5 text-xs lg:text-[13px] xl:px-4 xl:py-2 xl:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  className={`inline-flex items-center rounded-full px-2 py-1 text-xs lg:px-2.5 lg:py-1.5 lg:text-[13px] xl:px-3.5 xl:py-2 xl:text-sm font-medium whitespace-nowrap transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-[#e2f0ee] text-[#0c3f50] font-semibold border border-[#bfe3e0] shadow-xs"
-                      : "text-[#587078] hover:text-[#166079] hover:bg-white/60 border border-transparent"
+                      ? "bg-[#166079] text-[#ecd0c3] font-semibold border border-[#bfe3e0]/40 shadow-xs"
+                      : "text-[#cfe8e5] hover:text-[#ecd0c3] hover:bg-white/10 border border-transparent"
                   }`}
                 >
                   {l.label}
@@ -110,10 +112,10 @@ export function Navbar() {
           })}
 
           {/* Call to action button */}
-          <li className="ml-2 shrink-0 lg:ml-3 xl:ml-4">
+          <li className="ml-1.5 shrink-0 lg:ml-2 xl:ml-3">
             <Link
               to="/contact"
-              className="btn-petrol whitespace-nowrap !py-2.5 !px-5 text-xs xl:text-sm"
+              className="btn-petrol whitespace-nowrap !py-2 !px-4 xl:!py-2.5 xl:!px-5 text-xs xl:text-sm"
             >
               Get a Quote
             </Link>
@@ -124,7 +126,7 @@ export function Navbar() {
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen(!open)}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[#0c3f50] bg-white/70 border border-[#d3e4e2] hover:bg-[#e2f0ee] lg:hidden cursor-pointer"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[#ecd0c3] bg-[#16414b] border border-[#1f4650] hover:bg-[#1f4650] lg:hidden cursor-pointer"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -132,12 +134,12 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`grid overflow-hidden border-t border-[#d3e4e2] bg-[#f3f8f7]/95 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+        className={`grid overflow-hidden border-t border-[#1f4650] bg-[#09222c]/98 backdrop-blur-xl transition-all duration-300 lg:hidden ${
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] border-transparent opacity-0"
         }`}
       >
         <ul className="min-h-0 px-4 py-3 sm:px-6">
-          {navLinks.map((l) => {
+          {visibleNavLinks.map((l) => {
             const isActive = isLinkActive(l);
             return (
               <li key={l.id}>
@@ -146,8 +148,8 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className={`block rounded-xl px-4 py-3 my-1 text-sm font-medium transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-[#e2f0ee] text-[#0c3f50] font-semibold border border-[#bfe3e0]"
-                      : "text-[#587078] hover:bg-white/70 hover:text-[#0c3f50]"
+                      ? "bg-[#166079] text-[#ecd0c3] font-semibold border border-[#bfe3e0]/40"
+                      : "text-[#cfe8e5] hover:bg-white/10 hover:text-[#ecd0c3]"
                   }`}
                 >
                   {l.label}
