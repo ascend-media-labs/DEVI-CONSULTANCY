@@ -69,7 +69,7 @@
   --color-navy: var(--petrol);
   --color-navy-deep: var(--navy-deep);
   --color-brand: var(--petrol2);
-  --font-display: "Marcellus", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --shadow-card: 0 16px 36px rgba(12, 63, 80, 0.09);
   --shadow-lift: 0 24px 50px rgba(12, 63, 80, 0.16);
