@@ -10,7 +10,7 @@ export function Achievements() {
       <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-[#bfe3e0]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-[#ecd0c3]/15 blur-3xl" />
 
-      <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="relative mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">

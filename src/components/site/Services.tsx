@@ -69,7 +69,7 @@ export function Services() {
 
   return (
     <section id="services" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 section-glow-ambient scroll-mt-20 text-[#effaf8]">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
@@ -104,7 +104,7 @@ export function Services() {
         </div>
 
         {/* Services Cards Grid */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 lg:gap-6 xl:gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {filteredServices.map((s) => {
             const Icon = iconMap[s.icon as keyof typeof iconMap] || Building2;
             const isHighlighted = highlightedId === s.id;
@@ -155,15 +155,15 @@ export function Services() {
 
                   {/* Title & Description */}
                   <div className="pt-4 sm:pt-5">
-                    <h3 className="font-display text-xl sm:text-2xl text-white font-normal tracking-tight group-hover:text-[#ecd0c3] transition-colors leading-snug">
+                    <h3 className="font-display text-xl xl:text-2xl text-white font-normal tracking-tight group-hover:text-[#ecd0c3] transition-colors leading-snug line-clamp-1">
                       {s.title}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-[13px] text-[#cfe8e5]/90 leading-relaxed line-clamp-2 text-left">
+                    <p className="mt-2 text-xs sm:text-[13px] text-[#cfe8e5]/90 leading-relaxed line-clamp-2 text-left h-10">
                       {s.text}
                     </p>
 
                     {/* Key Specifications / Bullet Points */}
-                    <ul className="mt-4 space-y-2 text-xs text-[#cfe8e5]">
+                    <ul className="mt-4 space-y-2 text-xs text-[#cfe8e5] min-h-[84px] flex flex-col justify-start">
                       {s.points?.slice(0, 3).map((point, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
                           <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#16414b] text-[#ecd0c3] text-[10px] font-bold">

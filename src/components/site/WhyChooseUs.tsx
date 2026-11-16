@@ -29,7 +29,7 @@ const processSteps = [
 export function WhyChooseUs() {
   return (
     <section id="why-us" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 overflow-hidden scroll-mt-20 text-[#effaf8]">
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Section 1: Our Process */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">

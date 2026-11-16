@@ -77,7 +77,7 @@ export function Navbar() {
           : "bg-[#0c3f50]/90 backdrop-blur-md border-b border-[#1f4650]/70"
       }`}
     >
-      <nav className="mx-auto flex h-20 w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-6 xl:px-10">
+      <nav className="mx-auto flex h-20 w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Brand Logo & Name */}
         <Link
           to="/"

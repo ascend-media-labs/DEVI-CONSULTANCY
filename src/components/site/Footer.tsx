@@ -62,7 +62,7 @@ export function Footer() {
       <div className="pointer-events-none absolute -top-32 left-1/4 h-80 w-80 rounded-full bg-[#166079]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 right-12 h-96 w-96 rounded-full bg-[#cf9f8a]/10 blur-3xl" />
 
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10 pt-8 sm:pt-10 lg:pt-12 pb-6">
+      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12 pt-8 sm:pt-10 lg:pt-12 pb-6">
         {/* Main 4-column Grid */}
         <div className="grid gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-8 items-start">
           {/* Brand Column (Col Span 4) */}

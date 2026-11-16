@@ -125,7 +125,7 @@ export function Hero() {
 
       {/* Trust Strip */}
       <div className="shrink-0 bg-[#09222c] border-y border-[#1f4650] py-2 sm:py-2.5 shadow-md">
-        <div className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10 text-[11px] sm:text-xs lg:text-sm font-semibold text-[#ecd0c3] whitespace-nowrap overflow-x-auto no-scrollbar">
+        <div className="mx-auto flex w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] items-center justify-between gap-3 px-5 sm:px-8 lg:px-10 xl:px-12 text-[11px] sm:text-xs lg:text-sm font-semibold text-[#ecd0c3] whitespace-nowrap overflow-x-auto no-scrollbar">
           <span className="inline-flex items-center gap-1.5 sm:gap-2">
             <i className="not-italic text-[#cf9f8a]">◇</i>
             Founded 2000

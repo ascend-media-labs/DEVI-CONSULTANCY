@@ -74,7 +74,7 @@ export function About({ isDedicatedPage = false }: AboutProps) {
       id="about"
       className="bg-[#0c3f50] py-4 sm:py-5 lg:py-6 section-glow-ambient scroll-mt-20 text-[#effaf8]"
     >
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Top Row: Narrative (Left) & Vision/Mission (Right) */}
         <div className="grid w-full items-start gap-5 lg:grid-cols-2 lg:gap-8">
           {/* Left Column: Eyebrow, Heading & Story */}
