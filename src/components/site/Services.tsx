@@ -92,11 +92,10 @@ export function Services() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-gradient-to-b from-[#1a6c88] to-[#09222c] text-[#ecd0c3] border border-[#cf9f8a]/50 shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
-                  : "bg-[#09222c]/80 text-[#cfe8e5] border border-[#1f4650] hover:bg-[#16414b] hover:text-[#ecd0c3]"
-              }`}
+              className={`px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${activeCategory === cat
+                ? "bg-gradient-to-b from-[#1a6c88] to-[#09222c] text-[#ecd0c3] border border-[#cf9f8a]/50 shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
+                : "bg-[#09222c]/80 text-[#cfe8e5] border border-[#1f4650] hover:bg-[#16414b] hover:text-[#ecd0c3]"
+                }`}
             >
               {cat}
             </button>
@@ -115,11 +114,10 @@ export function Services() {
                 key={s.title}
                 id={s.id}
                 onClick={() => setSelectedService(s)}
-                className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-[28px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:shadow-[0_24px_50px_rgba(0,0,0,0.5)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer scroll-mt-24 isolate overflow-hidden ${
-                  isHighlighted
-                    ? "border-[#cf9f8a] ring-4 ring-[#ecd0c3]/40 shadow-[0_0_35px_rgba(207,159,138,0.5)]"
-                    : ""
-                }`}
+                className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-[28px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:shadow-[0_24px_50px_rgba(0,0,0,0.5)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer scroll-mt-24 isolate overflow-hidden ${isHighlighted
+                  ? "border-[#cf9f8a] ring-4 ring-[#ecd0c3]/40 shadow-[0_0_35px_rgba(207,159,138,0.5)]"
+                  : ""
+                  }`}
               >
                 <div>
                   {/* Top Photo Frame with Icon Overlay */}
