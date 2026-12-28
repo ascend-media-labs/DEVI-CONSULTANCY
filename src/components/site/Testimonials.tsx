@@ -1,16 +1,22 @@
 import { Quote, Star } from "lucide-react";
 import { testimonialsData } from "./data";
 
-export function Testimonials() {
+export function Testimonials({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
   return (
     <section id="testimonials" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 section-glow-ambient scroll-mt-20 text-[#effaf8]">
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-              Testimonials
-            </h2>
+            {isDedicatedPage ? (
+              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                Testimonials
+              </h1>
+            ) : (
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                Testimonials
+              </h2>
+            )}
             <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
             <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
               {testimonialsData.sectionTitle}

@@ -28,9 +28,11 @@ export function Hero() {
           >
             <img
               src={s.image}
-              alt={`${s.titlePrefix} ${s.titleAccent}`}
+              alt={`${s.titlePrefix} ${s.titleAccent} - Devi Consultancy Architects & Engineers Karimnagar`}
               width={1920}
               height={1088}
+              decoding="async"
+              fetchPriority={idx === 0 ? "high" : "auto"}
               className={`h-full w-full object-cover brightness-[0.45] contrast-[1.08] ${
                 idx === i ? "animate-ken-burns" : ""
               }`}

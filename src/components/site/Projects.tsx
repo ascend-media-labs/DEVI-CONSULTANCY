@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { categories, projects } from "./data";
 
-export function Projects() {
+export function Projects({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
   const [filter, setFilter] = useState<(typeof categories)[number]>("All");
   const [open, setOpen] = useState<number | null>(null);
 
@@ -35,9 +35,15 @@ export function Projects() {
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-              Portfolio
-            </h2>
+            {isDedicatedPage ? (
+              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                Portfolio
+              </h1>
+            ) : (
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                Portfolio
+              </h2>
+            )}
             <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
             <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
               Spaces we’re proud of
@@ -77,8 +83,9 @@ export function Projects() {
               >
                 <img
                   src={p.image}
-                  alt={p.title}
+                  alt={`${p.title} (${p.category}) by Devi Consultancy Karimnagar`}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09222c] via-[#09222c]/40 to-transparent transition-opacity group-hover:from-[#09222c]" />

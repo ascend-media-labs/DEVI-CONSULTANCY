@@ -1,60 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Contact } from "@/components/site/Contact";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SeoSchema } from "@/components/site/SeoSchema";
+import { DEFAULT_OG_IMAGE, SEO_PAGES, SITE_URL } from "@/lib/seo";
+
+const seo = SEO_PAGES.contact;
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us | Book Consultation | DEVI CONSULTANCY Karimnagar" },
-      {
-        name: "description",
-        content:
-          "Contact DEVI CONSULTANCY in Karimnagar, Telangana. Call +91 94401 33003, chat on WhatsApp, or send project inquiries for architectural design, structural engineering, and IBBI bank valuation consultation.",
-      },
-      {
-        name: "keywords",
-        content:
-          "Contact Devi Consultancy, Devi Consultancy phone number, Devi Consultancy office address Karimnagar, book construction consultation Telangana, WhatsApp Devi Consultancy, bank valuation contact Karimnagar",
-      },
-      { property: "og:title", content: "Contact Us | DEVI CONSULTANCY Karimnagar" },
-      {
-        property: "og:description",
-        content:
-          "Schedule an architectural, structural design, or bank valuation consultation with our certified civil engineers in Karimnagar.",
-      },
-      { property: "og:url", content: "https://deviconsultancy.in/contact" },
-      { property: "og:image", content: "https://deviconsultancy.in/logo.jpg" },
+      { title: seo.title },
+      { name: "description", content: seo.description },
+      { name: "keywords", content: seo.keywords },
+      { property: "og:title", content: seo.title },
+      { property: "og:description", content: seo.description },
+      { property: "og:url", content: seo.url },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Get In Touch | DEVI CONSULTANCY" },
-      {
-        name: "twitter:description",
-        content:
-          "Direct phone +91 94401 33003 and WhatsApp consultation for projects across Karimnagar and Telangana.",
-      },
-      { name: "twitter:image", content: "https://deviconsultancy.in/logo.jpg" },
+      { name: "twitter:title", content: seo.title },
+      { name: "twitter:description", content: seo.description },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
-    links: [
-      { rel: "canonical", href: "https://deviconsultancy.in/contact" },
-    ],
+    links: [{ rel: "canonical", href: seo.url }],
   }),
   component: ContactPage,
 });
 
 function ContactPage() {
   return (
-    <div className="mt-20 min-h-[calc(100vh-5rem)] flex flex-col justify-center py-2 sm:py-3">
+    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#0c3f50] py-2 sm:py-3">
       <SeoSchema
-        pageUrl="https://deviconsultancy.in/contact"
-        pageTitle="Contact Us | DEVI CONSULTANCY"
-        pageDescription="Get in touch with DEVI CONSULTANCY for architectural design, structural engineering, and bank valuation in Telangana."
+        pageUrl={seo.url}
+        pageTitle={seo.title}
+        pageDescription={seo.description}
         breadcrumbs={[
-          { name: "Home", url: "https://deviconsultancy.in/" },
-          { name: "Contact Us", url: "https://deviconsultancy.in/contact" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Contact Us", url: seo.url },
         ]}
       />
-      <Contact />
+      <Breadcrumbs currentPage="Contact Us" />
+      <Contact isDedicatedPage={true} />
     </div>
   );
 }
-

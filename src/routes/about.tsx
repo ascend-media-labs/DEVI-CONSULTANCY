@@ -1,60 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { About } from "@/components/site/About";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SeoSchema } from "@/components/site/SeoSchema";
+import { DEFAULT_OG_IMAGE, SEO_PAGES, SITE_URL } from "@/lib/seo";
+
+const seo = SEO_PAGES.about;
 
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us | DEVI CONSULTANCY — 26+ Years Engineering Excellence" },
-      {
-        name: "description",
-        content:
-          "Learn about DEVI CONSULTANCY's 26+ years journey since 2000 in Karimnagar, Telangana. Meet our leadership team Er. S. Revanth and Er. Vr. Karthikk Sabbani, certified IBBI valuers and structural designers.",
-      },
-      {
-        name: "keywords",
-        content:
-          "About Devi Consultancy, Er. S. Revanth, Er. Vr. Karthikk Sabbani, civil engineering Karimnagar, IBBI registered valuer Telangana, structural engineer Karimnagar, construction company history Telangana",
-      },
-      { property: "og:title", content: "About Us | DEVI CONSULTANCY — 26+ Years Engineering Excellence" },
-      {
-        property: "og:description",
-        content:
-          "Established in 2000, Devi Consultancy is Karimnagar's premier architectural, structural engineering, and IBBI valuation firm.",
-      },
-      { property: "og:url", content: "https://deviconsultancy.in/about" },
-      { property: "og:image", content: "https://deviconsultancy.in/logo.jpg" },
+      { title: seo.title },
+      { name: "description", content: seo.description },
+      { name: "keywords", content: seo.keywords },
+      { property: "og:title", content: seo.title },
+      { property: "og:description", content: seo.description },
+      { property: "og:url", content: seo.url },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "About DEVI CONSULTANCY — Leaders in Quality Construction" },
-      {
-        name: "twitter:description",
-        content:
-          "26+ Years of certified civil engineering, structural design, and IBBI valuation in Karimnagar, Telangana.",
-      },
-      { name: "twitter:image", content: "https://deviconsultancy.in/logo.jpg" },
+      { name: "twitter:title", content: seo.title },
+      { name: "twitter:description", content: seo.description },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
-    links: [
-      { rel: "canonical", href: "https://deviconsultancy.in/about" },
-    ],
+    links: [{ rel: "canonical", href: seo.url }],
   }),
   component: AboutPage,
 });
 
 function AboutPage() {
   return (
-    <div className="mt-20 min-h-[calc(100vh-5rem)]">
+    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#0c3f50]">
       <SeoSchema
-        pageUrl="https://deviconsultancy.in/about"
-        pageTitle="About Us | DEVI CONSULTANCY"
-        pageDescription="Learn about DEVI CONSULTANCY's 26+ years journey since 2000 in Karimnagar, Telangana."
+        pageUrl={seo.url}
+        pageTitle={seo.title}
+        pageDescription={seo.description}
         breadcrumbs={[
-          { name: "Home", url: "https://deviconsultancy.in/" },
-          { name: "About Us", url: "https://deviconsultancy.in/about" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "About Us", url: seo.url },
         ]}
       />
+      <Breadcrumbs currentPage="About Us" />
       <About isDedicatedPage={true} />
     </div>
   );
 }
-

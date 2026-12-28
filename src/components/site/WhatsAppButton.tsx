@@ -1,4 +1,5 @@
 import { contact } from "./data";
+import { trackEvent } from "@/lib/analytics";
 
 export function WhatsAppButton() {
   return (
@@ -6,6 +7,7 @@ export function WhatsAppButton() {
       {/* Real Phone Call Floating Action Button */}
       <a
         href={`tel:${contact.phone.replace(/\s/g, "")}`}
+        onClick={() => trackEvent("phone_click", { location: "floating_button" })}
         aria-label="Call DEVI CONSULTANCY"
         className="group relative grid h-12 w-12 place-items-center rounded-full bg-navy text-white shadow-[0_6px_20px_rgba(11,28,56,0.35)] transition-all duration-300 hover:scale-110 hover:bg-brand hover:shadow-[0_8px_25px_rgba(0,163,224,0.5)] active:scale-95 sm:h-13 sm:w-13"
       >
@@ -28,6 +30,7 @@ export function WhatsAppButton() {
       {/* Real Official WhatsApp Floating Action Button */}
       <a
         href={`https://wa.me/${contact.whatsapp}`}
+        onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"

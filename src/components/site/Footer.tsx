@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, ChevronUp, ArrowUpRight, MessageCircle, Sparkles, Clock } from "lucide-react";
 import { contact, navLinks, services } from "./data";
 import { Logo } from "./Logo";
+import { trackEvent } from "@/lib/analytics";
 
 const socialLinks = [
   {
@@ -198,6 +199,7 @@ export function Footer() {
                   </div>
                   <a
                     href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                    onClick={() => trackEvent("phone_click", { location: "footer" })}
                     className="text-xs sm:text-sm font-semibold text-[#eaf6f4] hover:text-[#bfe3e0] transition-colors"
                   >
                     {contact.phone.startsWith("+91") ? contact.phone : `+91 ${contact.phone}`}
@@ -220,6 +222,7 @@ export function Footer() {
               {/* Instant WhatsApp Button */}
               <a
                 href={`https://wa.me/${contact.whatsapp}`}
+                onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1ebe5d] text-white text-xs font-bold shadow-[0_6px_20px_rgba(37,211,102,0.3)] hover:shadow-[0_8px_24px_rgba(37,211,102,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"

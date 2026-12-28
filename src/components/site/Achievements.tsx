@@ -3,7 +3,7 @@ import { achievements } from "./data";
 
 const iconMap = [Calendar, Building, Trophy];
 
-export function Achievements() {
+export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
   return (
     <section id="achievements" className="relative overflow-hidden bg-gradient-to-br from-[#166079] to-[#0c3f50] py-3 sm:py-4 lg:py-5 text-[#effaf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] scroll-mt-20">
       {/* Subtle ambient lighting glows */}
@@ -14,9 +14,15 @@ export function Achievements() {
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#bfe3e0] bg-clip-text text-transparent">
-              Our Achievements
-            </h2>
+            {isDedicatedPage ? (
+              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#bfe3e0] bg-clip-text text-transparent">
+                Our Achievements
+              </h1>
+            ) : (
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#bfe3e0] bg-clip-text text-transparent">
+                Our Achievements
+              </h2>
+            )}
             <span className="text-[#ecd0c3] text-base sm:text-lg font-light">·</span>
             <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
               Milestones that speak

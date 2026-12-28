@@ -84,9 +84,15 @@ export function About({ isDedicatedPage = false }: AboutProps) {
             }`}
           >
             <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mb-1">
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-                About Us
-              </h2>
+              {isDedicatedPage ? (
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                  About Us
+                </h1>
+              ) : (
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                  About Us
+                </h2>
+              )}
               <span className="text-[#cf9f8a] text-lg sm:text-xl font-light">·</span>
               <span className="font-display text-lg sm:text-xl lg:text-2xl text-[#cfe8e5] font-medium tracking-tight">
                 Building better lives since 2000
@@ -182,7 +188,11 @@ export function About({ isDedicatedPage = false }: AboutProps) {
                   <div className="relative mx-auto mb-4 h-24 w-24 sm:h-28 sm:w-28 overflow-hidden rounded-full border-4 border-[#0c3f50] shadow-[0_0_0_3px_#cf9f8a,0_12px_24px_rgba(0,0,0,0.4)] transition-transform duration-300 group-hover:scale-105">
                     <img
                       src={c.image}
-                      alt={c.name}
+                      alt={`${c.name} - ${c.role} at Devi Consultancy Karimnagar`}
+                      width={112}
+                      height={112}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>

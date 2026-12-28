@@ -1,13 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { Mail, MapPin, Phone, Send, CheckCircle2, Clock, ExternalLink } from "lucide-react";
 import { contact } from "./data";
+import { trackEvent } from "@/lib/analytics";
 
-export function Contact() {
+export function Contact({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
   const [sent, setSent] = useState(false);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSent(true);
+    trackEvent("contact_form_submit", { page: window.location.pathname });
     e.currentTarget.reset();
   };
 
@@ -20,9 +22,15 @@ export function Contact() {
             {/* Left Column: Information */}
             <div>
               <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mb-1">
-                <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-                  Contact Us
-                </h2>
+                {isDedicatedPage ? (
+                  <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                    Contact Us
+                  </h1>
+                ) : (
+                  <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                    Contact Us
+                  </h2>
+                )}
                 <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
                 <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
                   Let’s plan your space
@@ -43,6 +51,7 @@ export function Contact() {
                     </span>
                     <a
                       href={`tel:${contact.phone.replace(/\s/g, "")}`}
+                      onClick={() => trackEvent("phone_click", { location: "contact_section" })}
                       className="block text-sm sm:text-base font-semibold text-[#effaf8] hover:text-[#ecd0c3] transition-colors"
                     >
                       {contact.phone}

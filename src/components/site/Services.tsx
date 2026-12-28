@@ -15,6 +15,7 @@ import {
   Maximize2,
 } from "lucide-react";
 import { services } from "./data";
+import { trackEvent } from "@/lib/analytics";
 
 const iconMap = {
   DraftingCompass,
@@ -29,7 +30,7 @@ const iconMap = {
 
 type ServiceCategory = "All" | "Design" | "Engineering" | "Valuation" | "Construction";
 
-export function Services() {
+export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [selectedService, setSelectedService] = useState<(typeof services)[number] | null>(null);
@@ -73,9 +74,15 @@ export function Services() {
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-              Our Services
-            </h2>
+            {isDedicatedPage ? (
+              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                Our Services
+              </h1>
+            ) : (
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                Our Services
+              </h2>
+            )}
             <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
             <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
               Expertise for every stage
@@ -113,7 +120,10 @@ export function Services() {
               <article
                 key={s.title}
                 id={s.id}
-                onClick={() => setSelectedService(s)}
+                onClick={() => {
+                  setSelectedService(s);
+                  trackEvent("service_view", { service_id: s.id, service_title: s.title });
+                }}
                 className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-[28px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:shadow-[0_24px_50px_rgba(0,0,0,0.5)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer scroll-mt-24 isolate overflow-hidden ${isHighlighted
                   ? "border-[#cf9f8a] ring-4 ring-[#ecd0c3]/40 shadow-[0_0_35px_rgba(207,159,138,0.5)]"
                   : ""
@@ -124,8 +134,9 @@ export function Services() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-slate-950 shadow-inner">
                     <img
                       src={s.image}
-                      alt={s.title}
+                      alt={`${s.title} in Karimnagar - Devi Consultancy Architects & Engineers`}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#09222c] via-transparent to-transparent opacity-70 group-hover:opacity-85 transition-opacity" />

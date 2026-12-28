@@ -1,4 +1,4 @@
-# robots.txt for DEVI CONSULTANCY (https://deviconsultancy.in)
+# robots.txt for Devi Consultancy Architects & Engineers (https://www.deviconsultancy.in)
 
 User-agent: Googlebot
 Allow: /
@@ -16,4 +16,4 @@ User-agent: *
 Allow: /
 
 # Sitemap Index
-Sitemap: https://deviconsultancy.in/sitemap.xml
+Sitemap: https://www.deviconsultancy.in/sitemap.xml

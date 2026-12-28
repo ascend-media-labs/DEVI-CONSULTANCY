@@ -1,3 +1,5 @@
+import { SITE_URL, SITE_NAME } from "@/lib/seo";
+
 interface SeoSchemaProps {
   pageUrl?: string;
   pageTitle?: string;
@@ -6,9 +8,9 @@ interface SeoSchemaProps {
 }
 
 export function SeoSchema({
-  pageUrl = "https://deviconsultancy.in/",
-  pageTitle = "DEVI CONSULTANCY | Leaders in Quality Construction, Architecture & Valuation",
-  pageDescription = "Premier architectural modeling, structural engineering, IBBI registered valuation, and turnkey building construction in Karimnagar, Telangana since 2000.",
+  pageUrl = `${SITE_URL}/`,
+  pageTitle = "Devi Consultancy Architects & Engineers | Top Construction Consultancy in Karimnagar",
+  pageDescription = "Best construction consultancy in Karimnagar since 2000. Vastu house planning, architectural design, structural engineering, building plan approvals, and IBBI bank valuations.",
   breadcrumbs,
 }: SeoSchemaProps) {
   const schemaData = {
@@ -16,23 +18,23 @@ export function SeoSchema({
     "@graph": [
       {
         "@type": ["LocalBusiness", "GeneralContractor", "ProfessionalService"],
-        "@id": "https://deviconsultancy.in/#organization",
-        name: "DEVI CONSULTANCY",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
         alternateName: [
-          "Devi Consultancy",
+          "DEVI CONSULTANCY",
           "Devi Consultancy Karimnagar",
+          "KNR Construction Consultancy",
           "Devi Construction & Valuation",
-          "Devi Consultants Telangana"
         ],
-        url: "https://deviconsultancy.in",
+        url: SITE_URL,
         logo: {
           "@type": "ImageObject",
-          url: "https://deviconsultancy.in/logo.jpg",
+          url: `${SITE_URL}/logo.jpg`,
           width: 512,
           height: 512,
-          caption: "DEVI CONSULTANCY Official Logo"
+          caption: "Devi Consultancy Architects & Engineers Official Logo",
         },
-        image: "https://deviconsultancy.in/logo.jpg",
+        image: `${SITE_URL}/logo.jpg`,
         description: pageDescription,
         telephone: "+91-94401-33003",
         email: "deviconsultancyofficial@gmail.com",
@@ -40,26 +42,36 @@ export function SeoSchema({
         priceRange: "$$",
         currenciesAccepted: "INR",
         paymentAccepted: "Cash, Cheque, Bank Transfer, UPI",
+        hasMap: "https://maps.app.goo.gl/WaNvanzcKw4xXP6EA?g_st=ic",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "8-3-245/D/C/6, Venkateshwara Colony, Road No. 4, Near Siddhartha High School, Bhagathnagar",
+          streetAddress:
+            "8-3-245/D/C/6, Venkateshwara Colony, Road No. 4, Near Siddhartha High School, Bhagathnagar",
           addressLocality: "Karimnagar",
           addressRegion: "Telangana",
           postalCode: "505001",
-          addressCountry: "IN"
+          addressCountry: "IN",
         },
         geo: {
           "@type": "GeoCoordinates",
           latitude: 18.4386,
-          longitude: 79.1288
+          longitude: 79.1288,
         },
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
             opens: "09:00",
-            closes: "21:00"
-          }
+            closes: "21:00",
+          },
         ],
         contactPoint: [
           {
@@ -67,89 +79,120 @@ export function SeoSchema({
             telephone: "+91-94401-33003",
             contactType: "customer service",
             areaServed: "IN",
-            availableLanguage: ["en", "te", "hi"]
-          }
+            availableLanguage: ["en", "te", "hi"],
+          },
         ],
         sameAs: [
           "https://www.facebook.com/share/1PbqMSxUua/?mibextid=wwXIfr",
           "https://www.instagram.com/deviconsultancyknr",
-          "https://wa.me/919440133003"
+          "https://wa.me/919440133003",
         ],
         areaServed: [
-          { "@type": "AdministrativeArea", name: "Telangana" },
           { "@type": "City", name: "Karimnagar" },
+          { "@type": "AdministrativeArea", name: "Telangana" },
           { "@type": "City", name: "Hyderabad" },
           { "@type": "City", name: "Warangal" },
           { "@type": "City", name: "Nizamabad" },
-          { "@type": "City", name: "Ramagundam" }
+          { "@type": "City", name: "Ramagundam" },
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Consultancy & Construction Services",
+          name: "Architecture, Engineering & Valuation Services in Karimnagar",
           itemListElement: [
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Architectural 2D & 3D CAD / BIM Modeling"
-              }
+                name: "Residential Building Design in Karimnagar",
+              },
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Structural Engineering & Earthquake Resistant Design"
-              }
+                name: "Commercial Building Design in Karimnagar",
+              },
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "IBBI & Govt Registered Bank Valuation & Estimation"
-              }
+                name: "Architectural Design & 3D Building Elevations",
+              },
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Turnkey Construction Execution & Project Management"
-              }
-            }
-          ]
-        }
+                name: "Structural Engineering & Earthquake-Resistant Design",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Building Plan Approval Consultants in Karimnagar",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Bank Building Estimation Services & IBBI Valuation",
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Vastu House Planning in Karimnagar",
+              },
+            },
+          ],
+        },
       },
       {
         "@type": "WebSite",
-        "@id": "https://deviconsultancy.in/#website",
-        url: "https://deviconsultancy.in",
-        name: "DEVI CONSULTANCY",
-        alternateName: "Devi Consultancy Telangana",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        alternateName: "Devi Consultancy Karimnagar",
         publisher: {
-          "@id": "https://deviconsultancy.in/#organization"
+          "@id": `${SITE_URL}/#organization`,
         },
-        inLanguage: "en-IN"
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: pageTitle,
+        description: pageDescription,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-IN",
       },
       {
         "@type": "SiteNavigationElement",
-        "@id": "https://deviconsultancy.in/#navigation",
+        "@id": `${SITE_URL}/#navigation`,
         name: [
           "Home",
           "About Us",
-          "Core Services",
-          "Project Portfolio",
+          "Services",
+          "Project Categories",
           "Achievements",
-          "Client Reviews",
-          "Contact Us"
+          "Testimonials",
+          "Contact Us",
         ],
         url: [
-          "https://deviconsultancy.in/",
-          "https://deviconsultancy.in/about",
-          "https://deviconsultancy.in/services",
-          "https://deviconsultancy.in/projects",
-          "https://deviconsultancy.in/achievements",
-          "https://deviconsultancy.in/testimonials",
-          "https://deviconsultancy.in/contact"
-        ]
+          `${SITE_URL}/`,
+          `${SITE_URL}/about`,
+          `${SITE_URL}/services`,
+          `${SITE_URL}/projects`,
+          `${SITE_URL}/achievements`,
+          `${SITE_URL}/testimonials`,
+          `${SITE_URL}/contact`,
+        ],
       },
       ...(breadcrumbs
         ? [
@@ -159,12 +202,12 @@ export function SeoSchema({
                 "@type": "ListItem",
                 position: idx + 1,
                 name: crumb.name,
-                item: crumb.url
-              }))
-            }
+                item: crumb.url,
+              })),
+            },
           ]
-        : [])
-    ]
+        : []),
+    ],
   };
 
   return (

@@ -94,7 +94,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:locale", content: "en_IN" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "google-site-verification", content: "google-site-verification-deviconsultancy" },
     ],
     links: [
       {
@@ -120,15 +119,15 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en" className="scroll-smooth">
       <head>
         <HeadContent />
-        {/* Google Analytics 4 (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-DEVICONSULT" />
+        {/* Google Tag (GTM-PGXRP3F2) */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PGXRP3F2" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-DEVICONSULT', {
+              gtag('config', 'GTM-PGXRP3F2', {
                 page_path: window.location.pathname,
                 send_page_view: true
               });

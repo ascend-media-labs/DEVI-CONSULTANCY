@@ -1,60 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Projects } from "@/components/site/Projects";
+import { Breadcrumbs } from "@/components/site/Breadcrumbs";
 import { SeoSchema } from "@/components/site/SeoSchema";
+import { DEFAULT_OG_IMAGE, SEO_PAGES, SITE_URL } from "@/lib/seo";
+
+const seo = SEO_PAGES.projects;
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Portfolio & Projects | Residential, Commercial, Institutions | DEVI CONSULTANCY" },
-      {
-        name: "description",
-        content:
-          "Browse DEVI CONSULTANCY's portfolio of 2500+ completed projects across Telangana: luxury residential villas, multi-storey commercial complexes, convention halls, institutional edifices, and healthcare facilities.",
-      },
-      {
-        name: "keywords",
-        content:
-          "Devi Consultancy projects, construction portfolio Karimnagar, residential villas Telangana, commercial complex engineering, convention hall design, convention halls Karimnagar, institutional projects Telangana",
-      },
-      { property: "og:title", content: "Portfolio & Projects | DEVI CONSULTANCY" },
-      {
-        property: "og:description",
-        content:
-          "Explore award-winning architectural and structural engineering work across major sectors in Karimnagar and Telangana.",
-      },
-      { property: "og:url", content: "https://deviconsultancy.in/projects" },
-      { property: "og:image", content: "https://deviconsultancy.in/logo.jpg" },
+      { title: seo.title },
+      { name: "description", content: seo.description },
+      { name: "keywords", content: seo.keywords },
+      { property: "og:title", content: seo.title },
+      { property: "og:description", content: seo.description },
+      { property: "og:url", content: seo.url },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Project Portfolio | DEVI CONSULTANCY" },
-      {
-        name: "twitter:description",
-        content:
-          "Over 2500+ completed projects and 15+ Lakh sq ft executed across Telangana with 100% structural precision.",
-      },
-      { name: "twitter:image", content: "https://deviconsultancy.in/logo.jpg" },
+      { name: "twitter:title", content: seo.title },
+      { name: "twitter:description", content: seo.description },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
-    links: [
-      { rel: "canonical", href: "https://deviconsultancy.in/projects" },
-    ],
+    links: [{ rel: "canonical", href: seo.url }],
   }),
   component: ProjectsPage,
 });
 
 function ProjectsPage() {
   return (
-    <div className="mt-20 min-h-[calc(100vh-5rem)]">
+    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#0c3f50]">
       <SeoSchema
-        pageUrl="https://deviconsultancy.in/projects"
-        pageTitle="Portfolio & Projects | DEVI CONSULTANCY"
-        pageDescription="Browse DEVI CONSULTANCY's portfolio of 2500+ completed projects across Telangana."
+        pageUrl={seo.url}
+        pageTitle={seo.title}
+        pageDescription={seo.description}
         breadcrumbs={[
-          { name: "Home", url: "https://deviconsultancy.in/" },
-          { name: "Portfolio", url: "https://deviconsultancy.in/projects" },
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Project Categories", url: seo.url },
         ]}
       />
-      <Projects />
+      <Breadcrumbs currentPage="Project Categories" />
+      <Projects isDedicatedPage={true} />
     </div>
   );
 }
-
