@@ -2,7 +2,7 @@ import { contact } from "./data";
 
 export function WhatsAppButton() {
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 sm:bottom-5 sm:right-5">
       {/* Real Phone Call Floating Action Button */}
       <a
         href={`tel:${contact.phone.replace(/\s/g, "")}`}
