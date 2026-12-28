@@ -71,8 +71,8 @@ export function SeoSchema({
           }
         ],
         sameAs: [
-          "https://facebook.com",
-          "https://instagram.com",
+          "https://www.facebook.com/share/1PbqMSxUua/?mibextid=wwXIfr",
+          "https://www.instagram.com/deviconsultancyknr",
           "https://wa.me/919440133003"
         ],
         areaServed: [

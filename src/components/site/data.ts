@@ -47,8 +47,8 @@ export const contact = {
   mapUrl: "https://maps.app.goo.gl/WaNvanzcKw4xXP6EA?g_st=ic",
   mapEmbedUrl:
     "https://www.google.com/maps?q=Devi+consultancy+Architects+%26+Engineers,+Venkateshwara+colony,+Rd+Number+4,+Bhagatnagar,+Karimnagar,+Telangana+505001&output=embed",
-  facebook: "https://facebook.com",
-  instagram: "https://instagram.com",
+  facebook: "https://www.facebook.com/share/1PbqMSxUua/?mibextid=wwXIfr",
+  instagram: "https://www.instagram.com/deviconsultancyknr",
 };
 
 // Leadership & Key Consultants
