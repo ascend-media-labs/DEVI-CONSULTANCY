@@ -42,7 +42,7 @@ export function SeoSchema({
         paymentAccepted: "Cash, Cheque, Bank Transfer, UPI",
         address: {
           "@type": "PostalAddress",
-          streetAddress: "DEVI CONSULTANCY, Near Clock Tower",
+          streetAddress: "8-3-245/D/C/6, Venkateshwara Colony, Road No. 4, Near Siddhartha High School, Bhagathnagar",
           addressLocality: "Karimnagar",
           addressRegion: "Telangana",
           postalCode: "505001",
@@ -56,9 +56,9 @@ export function SeoSchema({
         openingHoursSpecification: [
           {
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
             opens: "09:00",
-            closes: "19:00"
+            closes: "21:00"
           }
         ],
         contactPoint: [

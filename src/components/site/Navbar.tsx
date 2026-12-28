@@ -86,9 +86,14 @@ export function Navbar() {
           <div className="transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-md">
             <Logo className="h-10 w-10 sm:h-12 sm:w-12 xl:h-13 xl:w-13 rounded-full border border-white/60 shadow-xs" />
           </div>
-          <span className="font-display text-base font-semibold tracking-wide text-white whitespace-nowrap transition-colors duration-200 group-hover:text-[#ecd0c3] sm:text-lg lg:text-xl">
-            Devi Consultancy
-          </span>
+          <div className="flex flex-col">
+            <span className="font-display text-base font-semibold tracking-wide text-white whitespace-nowrap transition-colors duration-200 group-hover:text-[#ecd0c3] sm:text-lg lg:text-xl leading-tight">
+              Devi Consultancy
+            </span>
+            <span className="text-[8px] sm:text-[10px] font-semibold uppercase tracking-[0.06em] sm:tracking-[0.14em] text-[#cf9f8a] whitespace-nowrap">
+              Architects, Engineers, Builders, Valuers
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Navigation Links */}

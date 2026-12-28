@@ -60,6 +60,11 @@ export function Hero() {
               </span>
             </h1>
 
+            {/* Services Heading Subtitle */}
+            <p className="animate-fade-up mt-1.5 text-[11px] sm:text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-[#ecd0c3] [animation-delay:180ms]">
+              Architects, Engineers, Builders, Valuers
+            </p>
+
             {/* Crisp, simple quote/tagline */}
             <p className="animate-fade-up mt-1.5 sm:mt-2 max-w-2xl text-xs sm:text-sm lg:text-[15px] font-normal leading-relaxed text-[#effaf8]/90 drop-shadow-sm [animation-delay:240ms]">
               {cur.quote}

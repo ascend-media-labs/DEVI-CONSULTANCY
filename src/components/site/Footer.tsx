@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, MapPin, ChevronUp, ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, ChevronUp, ArrowUpRight, MessageCircle, Sparkles, Clock } from "lucide-react";
 import { contact, navLinks, services } from "./data";
 import { Logo } from "./Logo";
 
 const socialLinks = [
   {
     name: "Facebook",
-    href: "https://facebook.com",
-    btnClass: "bg-[#1877F2]/15 border border-[#1877F2]/30 text-[#1877F2] hover:bg-[#1877F2] hover:text-white hover:shadow-[0_0_20px_rgba(24,119,242,0.6)]",
+    href: contact.facebook,
+    btnClass: "bg-[#1877F2] border border-[#1877F2] text-white shadow-[0_4px_14px_rgba(24,119,242,0.4)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(24,119,242,0.65)]",
     icon: (
       <svg viewBox="0 0 24 24" className="h-4.5 w-4.5 fill-current">
         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -16,8 +16,8 @@ const socialLinks = [
   },
   {
     name: "Instagram",
-    href: "https://instagram.com",
-    btnClass: "bg-[#E1306C]/15 border border-[#E1306C]/30 text-[#E1306C] hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:text-white hover:shadow-[0_0_20px_rgba(225,48,108,0.6)]",
+    href: contact.instagram,
+    btnClass: "bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] border border-transparent text-white shadow-[0_4px_14px_rgba(225,48,108,0.4)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(225,48,108,0.65)]",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -37,7 +37,7 @@ const socialLinks = [
   {
     name: "WhatsApp",
     href: `https://wa.me/${contact.whatsapp}`,
-    btnClass: "bg-[#25D366]/15 border border-[#25D366]/30 text-[#25D366] hover:bg-[#25D366] hover:text-white hover:shadow-[0_0_20px_rgba(37,211,102,0.6)]",
+    btnClass: "bg-[#25D366] border border-[#25D366] text-white shadow-[0_4px_14px_rgba(37,211,102,0.4)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(37,211,102,0.65)]",
     icon: (
       <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current">
         <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.95.556 3.774 1.517 5.322L2 22l4.81-1.474a10.007 10.007 0 0 0 5.221 1.463c5.536 0 10.031-4.495 10.031-10.031C22.062 6.495 17.567 2 12.031 2zm0 18.283c-1.637 0-3.172-.452-4.493-1.236l-.322-.191-3.332 1.022 1.042-3.25-.21-.334A8.24 8.24 0 0 1 3.75 12.03c0-4.566 3.715-8.281 8.281-8.281 4.566 0 8.281 3.715 8.281 8.281 0 4.566-3.715 8.283-8.281 8.283zm4.539-6.208c-.249-.124-1.472-.726-1.7-.809-.228-.083-.394-.124-.56.124-.166.249-.643.809-.788.975-.145.166-.29.187-.539.062-.249-.124-1.052-.388-2.003-1.237-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.383.109-.507.112-.111.249-.29.373-.435.124-.145.166-.249.249-.415.083-.166.041-.311-.021-.435-.062-.124-.56-1.349-.768-1.847-.202-.485-.407-.419-.56-.427l-.477-.008c-.166 0-.436.062-.664.311-.228.249-.871.851-.871 2.075s.892 2.407 1.017 2.573c.124.166 1.755 2.68 4.252 3.758.594.257 1.058.41 1.42.525.597.19 1.14.163 1.57.099.479-.072 1.472-.602 1.68-1.183.207-.581.207-1.079.145-1.183-.062-.104-.228-.166-.477-.29z" />
@@ -75,8 +75,8 @@ export function Footer() {
                 <span className="font-display text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] tracking-wide">
                   Devi Consultancy
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[2px] text-[#cf9f8a]">
-                  Engineers &amp; Valuers
+                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[1.5px] text-[#cf9f8a]">
+                  Architects, Engineers, Builders, Valuers
                 </span>
               </div>
             </Link>
@@ -173,9 +173,23 @@ export function Footer() {
                   <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#16414b] text-[#bfe3e0]">
                     <MapPin size={13} />
                   </div>
-                  <p className="text-[#9fbcc2] leading-relaxed text-xs">
-                    {contact.address}
-                  </p>
+                  <a
+                    href={contact.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#9fbcc2] hover:text-[#eaf6f4] leading-relaxed text-xs transition-colors"
+                  >
+                    {contact.address} ({contact.landmark})
+                  </a>
+                </div>
+
+                <div className="flex items-center gap-2.5">
+                  <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#16414b] text-[#bfe3e0]">
+                    <Clock size={13} />
+                  </div>
+                  <span className="text-xs text-[#9fbcc2]">
+                    Timings: {contact.timings}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2.5">

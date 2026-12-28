@@ -41,7 +41,14 @@ export const contact = {
   phone: "+91 94401 33003",
   whatsapp: "919440133003",
   email: "deviconsultancyofficial@gmail.com",
-  address: "DEVI CONSULTANCY, Telangana, India",
+  address: "8-3-245/D/C/6, Venkateshwara Colony, Road No. 4, Bhagathnagar, Karimnagar, Telangana 505001",
+  landmark: "Near Siddhartha High School, Bhagathnagar",
+  timings: "9:00 AM – 9:00 PM",
+  mapUrl: "https://maps.app.goo.gl/WaNvanzcKw4xXP6EA?g_st=ic",
+  mapEmbedUrl:
+    "https://www.google.com/maps?q=Devi+consultancy+Architects+%26+Engineers,+Venkateshwara+colony,+Rd+Number+4,+Bhagatnagar,+Karimnagar,+Telangana+505001&output=embed",
+  facebook: "https://facebook.com",
+  instagram: "https://instagram.com",
 };
 
 // Leadership & Key Consultants
