@@ -1,4 +1,4 @@
-import { useRef, useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, ChevronUp, ArrowUpRight, Sparkles, Clock } from "lucide-react";
 import { contact, navLinks, services } from "./data";
@@ -56,14 +56,24 @@ export function Footer() {
     active: false,
   });
 
-  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+  const updateSpotlight = (clientX: number, clientY: number) => {
     const rect = wordmarkRef.current?.getBoundingClientRect();
     if (!rect) return;
     setSpotlight({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      x: clientX - rect.left,
+      y: clientY - rect.top,
       active: true,
     });
+  };
+
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    updateSpotlight(e.clientX, e.clientY);
+  };
+
+  const handleTouch = (e: TouchEvent<HTMLElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    updateSpotlight(touch.clientX, touch.clientY);
   };
 
   const scrollToTop = () => {
@@ -76,6 +86,9 @@ export function Footer() {
     <footer
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
+      onTouchStart={handleTouch}
+      onTouchMove={handleTouch}
+      onTouchEnd={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       className="relative overflow-hidden bg-gradient-to-b from-[#09222c] via-[#071921] to-[#030d12] text-[#cfe8e5]"
     >
       {/* Top glowing gradient border line */}

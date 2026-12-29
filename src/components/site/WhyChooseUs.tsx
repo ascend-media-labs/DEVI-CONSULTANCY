@@ -156,7 +156,7 @@ export function WhyChooseUs() {
                     className="group relative flex flex-col items-center text-center"
                   >
                     {/* 3D Glassmorphic Orb with Realistic 3D Icon & Sequential Pulse */}
-                    <div className="relative z-10 h-21 w-21 sm:h-22 sm:w-22 rounded-full p-[2px] bg-gradient-to-br from-[#bfe3e0]/50 via-[#1f4650] to-[#cf9f8a]/40 shadow-[0_14px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:-translate-y-1.5">
+                    <div className="relative z-10 h-21 w-21 sm:h-22 sm:w-22 rounded-full p-[2px] bg-gradient-to-br from-[#bfe3e0]/50 via-[#1f4650] to-[#cf9f8a]/40 shadow-[0_14px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:-translate-y-1.5 group-active:-translate-y-1.5">
                       <motion.div
                         aria-hidden="true"
                         className="pointer-events-none absolute -inset-1 rounded-full border border-[#ecd0c3]/60"
@@ -177,7 +177,7 @@ export function WhyChooseUs() {
                           alt={`${title} - Devi Consultancy 4-Step Process`}
                           loading="lazy"
                           decoding="async"
-                          className="h-full w-full object-cover scale-110 transition-transform duration-500 group-hover:scale-115"
+                          className="h-full w-full object-cover scale-110 transition-transform duration-500 group-hover:scale-115 group-active:scale-115"
                         />
                         <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/10 via-transparent to-black/25" />
                       </div>
@@ -222,7 +222,7 @@ export function WhyChooseUs() {
                 return (
                   <div
                     key={`${item.title}-${idx}`}
-                    className="w-[290px] shrink-0 p-5 rounded-[22px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:-translate-y-1 transition-all cursor-pointer"
+                    className="w-[290px] shrink-0 p-5 rounded-[22px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:-translate-y-1 active:-translate-y-1 transition-all cursor-pointer"
                   >
                     <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#16414b] text-[#ecd0c3] mb-3">
                       <Icon size={20} />

@@ -124,6 +124,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                   key={s.id}
                   id={s.id}
                   onMouseEnter={() => handlePreview(idx)}
+                  onTouchStart={() => handlePreview(idx)}
                   onFocus={() => handlePreview(idx)}
                   className="border-b border-[#e5e0d8] scroll-mt-24 transition-colors"
                 >
