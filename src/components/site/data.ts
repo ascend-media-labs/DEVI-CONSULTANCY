@@ -10,6 +10,7 @@ import constructionManagementImg from "@/assets/construction-management.jpg";
 import surveyingImg from "@/assets/surveying.jpg";
 import turnkeyServicesImg from "@/assets/turnkey-services.jpg";
 import preConstructionImg from "@/assets/pre-construction.jpg";
+import conventionHallImg from "@/assets/convention-hall.jpg";
 
 export const images = {
   hero1,
@@ -24,6 +25,7 @@ export const images = {
   surveying: surveyingImg,
   turnkeyServices: turnkeyServicesImg,
   preConstruction: preConstructionImg,
+  conventionHall: conventionHallImg,
 };
 
 export const navLinks = [
@@ -215,13 +217,13 @@ export const projects = [
   {
     title: "Grand Conventional Hall",
     category: "Conventional Halls",
-    image: hero3,
+    image: conventionHallImg,
     description: "Spacious column-free convention and banquet hall designed with modern acoustics.",
   },
   {
     title: "Executive Residential Enclave",
     category: "Residential Villas",
-    image: about,
+    image: hero3,
     description: "Contemporary villa layout focusing on eco-friendly architectural design.",
   },
   {
