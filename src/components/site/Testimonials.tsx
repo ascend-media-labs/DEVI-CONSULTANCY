@@ -20,11 +20,11 @@ export function Testimonials({
   return (
     <section
       id="testimonials"
-      className="bg-[#faf8f5] py-4 sm:py-6 lg:py-8 scroll-mt-20 text-[#0b1c38]"
+      className="bg-[#faf8f5] py-3 sm:py-4 scroll-mt-20 text-[#0b1c38]"
     >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
-        <div className="mb-4 sm:mb-5">
+        <div className="mb-2 sm:mb-3">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
             {isDedicatedPage ? (
               <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">

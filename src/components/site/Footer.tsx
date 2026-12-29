@@ -1,3 +1,4 @@
+import { useRef, useState, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, ChevronUp, ArrowUpRight, Sparkles, Clock } from "lucide-react";
 import { contact, navLinks, services } from "./data";
@@ -48,6 +49,23 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const wordmarkRef = useRef<HTMLDivElement>(null);
+  const [spotlight, setSpotlight] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = wordmarkRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    setSpotlight({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -63,103 +81,136 @@ export function Footer() {
       <div className="pointer-events-none absolute -top-32 left-1/4 h-80 w-80 rounded-full bg-[#166079]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-32 right-12 h-96 w-96 rounded-full bg-[#cf9f8a]/10 blur-3xl" />
 
-      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] pl-5 pr-20 sm:pl-8 sm:pr-24 lg:pl-10 lg:pr-24 xl:pl-12 xl:pr-24 pt-8 sm:pt-10 lg:pt-12 pb-8 sm:pb-8">
-        {/* Main 4-column Grid */}
-        <div className="grid gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-8 items-start">
-          {/* Brand Column (Col Span 4) */}
-          <div className="space-y-4 lg:col-span-4">
-            <Link to="/" className="inline-flex items-center gap-3 group cursor-pointer">
-              <div className="relative h-12 w-12 sm:h-13 sm:w-13 rounded-full border-2 border-[#bfe3e0]/40 p-0.5 shadow-[0_0_24px_rgba(191,227,224,0.3)] bg-[#0c3f50]/80 transition-transform duration-300 group-hover:scale-105">
-                <Logo className="h-full w-full rounded-full" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] tracking-wide">
-                  Devi Consultancy
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[1.5px] text-[#cf9f8a]">
-                  Architects, Engineers, Builders, Valuers
-                </span>
-              </div>
-            </Link>
+      <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] pl-5 pr-20 sm:pl-8 sm:pr-24 lg:pl-10 lg:pr-24 xl:pl-12 xl:pr-24 pt-5 sm:pt-6 lg:pt-7 pb-5 sm:pb-5">
+        {/* Main Grid: Left 9 Cols (3 Info Columns + Glassy Wordmark) + Right 3 Cols (Direct Contact) */}
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-6 items-start">
+          <div className="lg:col-span-9 flex flex-col justify-between gap-4 sm:gap-5">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-9 lg:gap-6 items-start">
+              {/* Brand Column (Col Span 4) */}
+              <div className="space-y-2.5 lg:col-span-4">
+                <Link to="/" className="inline-flex items-center gap-3 group cursor-pointer">
+                  <div className="relative h-12 w-12 sm:h-13 sm:w-13 rounded-full border-2 border-[#bfe3e0]/40 p-0.5 shadow-[0_0_24px_rgba(191,227,224,0.3)] bg-[#0c3f50]/80 transition-transform duration-300 group-hover:scale-105">
+                    <Logo className="h-full w-full rounded-full" />
+                  </div>
+                  <div className="flex flex-col">
+                    <span className="font-display text-xl sm:text-2xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] tracking-wide">
+                      Devi Consultancy
+                    </span>
+                    <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[1.5px] text-[#cf9f8a]">
+                      Architects, Engineers, Builders, Valuers
+                    </span>
+                  </div>
+                </Link>
 
-            {/* Credibility Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16414b]/60 border border-[#bfe3e0]/30 text-[10px] font-bold tracking-[1.5px] text-[#bfe3e0] uppercase backdrop-blur-md">
-              <Sparkles size={11} className="text-[#cf9f8a]" />
-              <span>Established 2000 · 26+ Years</span>
+                {/* Credibility Badge */}
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16414b]/60 border border-[#bfe3e0]/30 text-[10px] font-bold tracking-[1.5px] text-[#bfe3e0] uppercase backdrop-blur-md">
+                  <Sparkles size={11} className="text-[#cf9f8a]" />
+                  <span>Established 2000 · 26+ Years</span>
+                </div>
+
+                <p className="text-xs sm:text-sm leading-relaxed text-[#9fbcc2] text-left max-w-sm">
+                  Architects, Structural Engineers, Builders &amp; IBBI Registered Valuers. Delivering Vastu-compliant, turnkey engineering excellence across Telangana.
+                </p>
+
+                {/* Social Channels */}
+                <div className="pt-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[2px] text-[#ecd0c3] mb-2">
+                    Official Channels
+                  </p>
+                  <div className="flex items-center gap-2.5">
+                    {socialLinks.map((s) => (
+                      <a
+                        key={s.name}
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.name}
+                        className={`grid h-10 w-10 place-items-center rounded-xl shadow-md transition-all duration-300 hover:-translate-y-1 ${s.btnClass}`}
+                      >
+                        {s.icon}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Quick Navigation (Col Span 2) */}
+              <div className="space-y-2.5 lg:col-span-2">
+                <h4 className="flex items-center gap-2 font-display text-sm sm:text-base font-semibold uppercase tracking-[2px] text-[#ecd0c3]">
+                  <span className="text-[#cf9f8a] text-xs">◇</span>
+                  Explore
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-sm">
+                  {footerLinks.map((l) => (
+                    <li key={l.id}>
+                      <Link
+                        to={l.path}
+                        className="group flex items-center gap-1.5 text-[#9fbcc2] hover:text-[#eaf6f4] transition-all duration-200 hover:translate-x-1"
+                      >
+                        <span className="h-1 w-1 rounded-full bg-[#cf9f8a] opacity-0 group-hover:opacity-100 transition-opacity" />
+                        <span>{l.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Core Services (Col Span 3) */}
+              <div className="space-y-2.5 lg:col-span-3">
+                <h4 className="flex items-center gap-2 font-display text-sm sm:text-base font-semibold uppercase tracking-[2px] text-[#ecd0c3]">
+                  <span className="text-[#cf9f8a] text-xs">◇</span>
+                  Core Services
+                </h4>
+                <ul className="space-y-1.5 text-xs sm:text-sm">
+                  {services.slice(0, 5).map((s) => (
+                    <li key={s.id}>
+                      <Link
+                        to="/services"
+                        className="group flex items-center gap-1.5 text-[#9fbcc2] hover:text-[#eaf6f4] transition-all duration-200 hover:translate-x-1"
+                      >
+                        <span className="text-[#cf9f8a] text-[10px] leading-none">◇</span>
+                        <span className="line-clamp-1">{s.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-[#9fbcc2] text-left max-w-sm">
-              Architects, Structural Engineers, Builders &amp; IBBI Registered Valuers. Delivering Vastu-compliant, turnkey engineering excellence across Telangana.
-            </p>
-
-            {/* Social Channels */}
-            <div className="pt-2">
-              <p className="text-[11px] font-bold uppercase tracking-[2px] text-[#ecd0c3] mb-3">
-                Official Channels
-              </p>
-              <div className="flex items-center gap-2.5">
-                {socialLinks.map((s) => (
-                  <a
-                    key={s.name}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.name}
-                    className={`grid h-10 w-10 place-items-center rounded-xl shadow-md transition-all duration-300 hover:-translate-y-1 ${s.btnClass}`}
-                  >
-                    {s.icon}
-                  </a>
-                ))}
+            {/* Compact Capital Glassy Blur Wordmark with Text-Only Light Focus Effect */}
+            <div
+              ref={wordmarkRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
+              className="relative flex w-full items-center justify-center lg:justify-end lg:pr-4 py-1 select-none cursor-default"
+            >
+              <div className="relative inline-block text-center">
+                {/* Soft frosted blur layer */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 font-display text-2xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[52px] 2xl:text-[58px] font-extrabold uppercase tracking-[0.14em] text-[#bfe3e0]/20 blur-[3px] whitespace-nowrap"
+                >
+                  DEVI CONSULTANCY
+                </span>
+                {/* Glassy text + cursor-following light focus clipped ONLY to the text */}
+                <span
+                  className="relative font-display text-2xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[52px] 2xl:text-[58px] font-extrabold uppercase tracking-[0.14em] whitespace-nowrap bg-clip-text text-transparent transition-all duration-150"
+                  style={{
+                    backgroundImage: spotlight.active
+                      ? `radial-gradient(170px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.95), rgba(191,227,224,0.65) 45%, rgba(255,255,255,0.16) 80%)`
+                      : "linear-gradient(to bottom, rgba(255,255,255,0.42), rgba(191,227,224,0.22), rgba(255,255,255,0.08))",
+                  }}
+                >
+                  DEVI CONSULTANCY
+                </span>
               </div>
             </div>
-          </div>
-
-          {/* Quick Navigation (Col Span 2) */}
-          <div className="space-y-4 lg:col-span-2">
-            <h4 className="flex items-center gap-2 font-display text-sm sm:text-base font-semibold uppercase tracking-[2px] text-[#ecd0c3]">
-              <span className="text-[#cf9f8a] text-xs">◇</span>
-              Explore
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {footerLinks.map((l) => (
-                <li key={l.id}>
-                  <Link
-                    to={l.path}
-                    className="group flex items-center gap-1.5 text-[#9fbcc2] hover:text-[#eaf6f4] transition-all duration-200 hover:translate-x-1"
-                  >
-                    <span className="h-1 w-1 rounded-full bg-[#cf9f8a] opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <span>{l.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Core Services (Col Span 3) */}
-          <div className="space-y-4 lg:col-span-3">
-            <h4 className="flex items-center gap-2 font-display text-sm sm:text-base font-semibold uppercase tracking-[2px] text-[#ecd0c3]">
-              <span className="text-[#cf9f8a] text-xs">◇</span>
-              Core Services
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm">
-              {services.slice(0, 5).map((s) => (
-                <li key={s.id}>
-                  <Link
-                    to="/services"
-                    className="group flex items-center gap-1.5 text-[#9fbcc2] hover:text-[#eaf6f4] transition-all duration-200 hover:translate-x-1"
-                  >
-                    <span className="text-[#cf9f8a] text-[10px] leading-none">◇</span>
-                    <span className="line-clamp-1">{s.title}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Luxury Contact Card (Col Span 3) */}
           <div className="lg:col-span-3">
-            <div className="rounded-[24px] p-5 border border-[#1f4650] bg-[#0c2a34]/70 backdrop-blur-md shadow-[0_16px_36px_rgba(0,0,0,0.35)] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#1f4650] pb-3">
+            <div className="rounded-[22px] p-4 border border-[#1f4650] bg-[#0c2a34]/70 backdrop-blur-md shadow-[0_16px_36px_rgba(0,0,0,0.35)] space-y-2.5">
+              <div className="flex items-center justify-between border-b border-[#1f4650] pb-2">
                 <span className="text-xs font-bold uppercase tracking-[2px] text-[#ecd0c3]">
                   Direct Contact
                 </span>
@@ -169,7 +220,7 @@ export function Footer() {
                 </span>
               </div>
 
-              <div className="space-y-3 text-xs sm:text-sm">
+              <div className="space-y-2 text-xs sm:text-sm">
                 <div className="flex items-start gap-2.5">
                   <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#16414b] text-[#bfe3e0]">
                     <MapPin size={13} />
@@ -238,7 +289,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Back To Top */}
-        <div className="mt-8 sm:mt-10 pt-4 border-t border-[#1f4650]/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9fbcc2]/85">
+        <div className="mt-4 sm:mt-5 pt-3 border-t border-[#1f4650]/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#9fbcc2]/85">
           <p className="text-center sm:text-left leading-relaxed">
             © 2026 <span className="font-semibold text-[#eaf6f4]">Devi Consultancy</span>. All rights reserved. Vastu Compliant Architecture &amp; Engineering.
           </p>

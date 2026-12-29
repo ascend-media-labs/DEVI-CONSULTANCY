@@ -55,7 +55,7 @@ const processSteps = [
 
 export function WhyChooseUs() {
   return (
-    <section id="why-us" className="bg-[#faf8f5] py-4 sm:py-6 lg:py-8 overflow-hidden scroll-mt-20 text-[#0b1c38]">
+    <section id="why-us" className="bg-[#faf8f5] py-3 sm:py-4 overflow-hidden scroll-mt-20 text-[#0b1c38]">
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Section 1: Our Process — Premium Horizontal Banner Card */}
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-[#1f4650] bg-[#09222c]/95 shadow-[0_24px_54px_rgba(0,0,0,0.45)]">

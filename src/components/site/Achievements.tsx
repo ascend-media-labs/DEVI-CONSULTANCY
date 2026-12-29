@@ -76,7 +76,7 @@ export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: bo
     <section
       ref={sectionRef}
       id="achievements"
-      className="relative overflow-hidden bg-[#faf8f5] py-4 sm:py-5 lg:py-6 text-[#0b1c38] scroll-mt-20"
+      className="relative overflow-hidden bg-[#faf8f5] py-3 sm:py-4 text-[#0b1c38] scroll-mt-20"
     >
       <div className="relative mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}

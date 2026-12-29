@@ -255,7 +255,7 @@ export function TestimonialCoverflow({
       aria-roledescription="carousel"
       aria-label={title}
       className={cn(
-        "relative w-full overflow-hidden py-2 text-[#effaf8]",
+        "relative w-full overflow-hidden py-0 text-[#effaf8]",
         className
       )}
     >
@@ -291,7 +291,7 @@ export function TestimonialCoverflow({
         onPointerUp={onUp}
         onPointerCancel={onUp}
         className={cn(
-          "relative mt-5 h-[16.5rem] sm:h-[17.5rem] touch-pan-y select-none rounded-2xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfe3e0]",
+          "relative mt-3 h-[16.5rem] sm:h-[17.5rem] touch-pan-y select-none rounded-2xl outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#bfe3e0]",
           grabbing ? "cursor-grabbing" : "cursor-grab"
         )}
         style={{ perspective: 1000 }}

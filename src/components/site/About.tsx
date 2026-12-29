@@ -72,7 +72,7 @@ export function About({ isDedicatedPage = false }: AboutProps) {
     <section
       ref={sectionRef}
       id="about"
-      className="bg-[#faf8f5] py-4 sm:py-5 lg:py-6 scroll-mt-20 text-[#0b1c38]"
+      className="bg-[#faf8f5] py-3 sm:py-4 scroll-mt-20 text-[#0b1c38]"
     >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Top Row: Narrative (Left) & Vision/Mission (Right) */}

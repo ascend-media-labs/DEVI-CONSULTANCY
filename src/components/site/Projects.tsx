@@ -30,7 +30,7 @@ export function Projects({ isDedicatedPage = false }: { isDedicatedPage?: boolea
   }, [open]);
 
   return (
-    <section id="projects" className="bg-[#faf8f5] py-3 sm:py-4 lg:py-5 scroll-mt-20 text-[#0b1c38]">
+    <section id="projects" className="bg-[#faf8f5] py-3 sm:py-4 scroll-mt-20 text-[#0b1c38]">
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
         <div className="mb-2.5 sm:mb-3">
