@@ -106,7 +106,7 @@ export function WhyChooseUs() {
             </div>
 
             {/* Right 4-Step Connected 3D Orb Timeline */}
-            <div className="relative lg:col-span-7 px-6 pb-7 pt-2 sm:px-8 sm:pb-8 lg:py-9 lg:pl-2 lg:pr-8 flex items-center">
+            <div className="relative lg:col-span-7 px-6 pb-7 pt-6 sm:px-8 sm:pb-8 lg:py-9 lg:pl-2 lg:pr-8 flex items-center">
               <div className="relative w-full grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-5 xl:gap-7">
                 {/* Animated Process-to-Process Connector Track (desktop) */}
                 <div
@@ -155,8 +155,8 @@ export function WhyChooseUs() {
                     key={step}
                     className="group relative flex flex-col items-center text-center"
                   >
-                    {/* 3D Glassmorphic Orb with Realistic 3D Icon & Sequential Pulse */}
-                    <div className="relative z-10 h-21 w-21 sm:h-22 sm:w-22 rounded-full p-[2px] bg-gradient-to-br from-[#bfe3e0]/50 via-[#1f4650] to-[#cf9f8a]/40 shadow-[0_14px_28px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover:-translate-y-1.5 group-active:-translate-y-1.5">
+                    {/* 3D Glassmorphic Orb Base + 3D Pop-Out Icon Outside Round Border on Hover */}
+                    <div className="relative z-10 h-21 w-21 sm:h-22 sm:w-22 rounded-full p-[2px] bg-gradient-to-br from-[#bfe3e0]/50 via-[#1f4650] to-[#cf9f8a]/40 shadow-[0_14px_28px_rgba(0,0,0,0.45)] transition-shadow duration-300 group-hover:shadow-[0_18px_36px_rgba(191,227,224,0.3)]">
                       <motion.div
                         aria-hidden="true"
                         className="pointer-events-none absolute -inset-1 rounded-full border border-[#ecd0c3]/60"
@@ -171,15 +171,25 @@ export function WhyChooseUs() {
                           ease: "easeInOut",
                         }}
                       />
-                      <div className="relative h-full w-full overflow-hidden rounded-full bg-[#09222c]">
-                        <img
-                          src={image}
-                          alt={`${title} - Devi Consultancy 4-Step Process`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover scale-110 transition-transform duration-500 group-hover:scale-115 group-active:scale-115"
-                        />
-                        <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/10 via-transparent to-black/25" />
+                      {/* Stationary Round Orb Pedestal */}
+                      <div className="relative h-full w-full rounded-full bg-[#09222c]">
+                        <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-white/10 via-transparent to-black/30" />
+                        {/* Clipped base image at rest, pops OUT above the round border on hover/touch */}
+                        <div className="relative h-full w-full rounded-full overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:overflow-visible group-active:overflow-visible">
+                          <img
+                            src={image}
+                            alt={`${title} - Devi Consultancy 4-Step Process`}
+                            loading="lazy"
+                            decoding="async"
+                            style={{
+                              WebkitMaskImage:
+                                "radial-gradient(circle at center, #000 54%, transparent 74%)",
+                              maskImage:
+                                "radial-gradient(circle at center, #000 54%, transparent 74%)",
+                            }}
+                            className="h-full w-full object-cover scale-110 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform group-hover:-translate-y-4 group-hover:scale-[1.34] group-hover:drop-shadow-[0_18px_22px_rgba(0,0,0,0.8)] group-active:-translate-y-4 group-active:scale-[1.34]"
+                          />
+                        </div>
                       </div>
                     </div>
 
