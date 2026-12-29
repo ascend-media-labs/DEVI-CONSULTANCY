@@ -142,7 +142,7 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={s.name}
-                        className={`grid h-10 w-10 place-items-center rounded-xl shadow-md transition-all duration-300 hover:-translate-y-1 ${s.btnClass}`}
+                        className={`grid h-10 w-10 place-items-center rounded-xl shadow-md transition-all duration-300 ${s.btnClass}`}
                       >
                         {s.icon}
                       </a>
@@ -291,7 +291,7 @@ export function Footer() {
                 onClick={() => trackEvent("whatsapp_click", { location: "footer" })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1ebe5d] text-white text-xs font-bold shadow-[0_6px_20px_rgba(37,211,102,0.3)] hover:shadow-[0_8px_24px_rgba(37,211,102,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#25D366] to-[#1ebe5d] text-white text-xs font-bold shadow-[0_6px_20px_rgba(37,211,102,0.3)] hover:shadow-[0_8px_24px_rgba(37,211,102,0.5)] transition-all cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
                   <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.95.556 3.774 1.517 5.322L2 22l4.81-1.474a10.007 10.007 0 0 0 5.221 1.463c5.536 0 10.031-4.495 10.031-10.031C22.062 6.495 17.567 2 12.031 2zm0 18.283c-1.637 0-3.172-.452-4.493-1.236l-.322-.191-3.332 1.022 1.042-3.25-.21-.334A8.24 8.24 0 0 1 3.75 12.03c0-4.566 3.715-8.281 8.281-8.281 4.566 0 8.281 3.715 8.281 8.281 0 4.566-3.715 8.283-8.281 8.283zm4.539-6.208c-.249-.124-1.472-.726-1.7-.809-.228-.083-.394-.124-.56.124-.166.249-.643.809-.788.975-.145.166-.29.187-.539.062-.249-.124-1.052-.388-2.003-1.237-.74-.66-1.24-1.475-1.385-1.724-.145-.249-.015-.383.109-.507.112-.111.249-.29.373-.435.124-.145.166-.249.249-.415.083-.166.041-.311-.021-.435-.062-.124-.56-1.349-.768-1.847-.202-.485-.407-.419-.56-.427l-.477-.008c-.166 0-.436.062-.664.311-.228.249-.871.851-.871 2.075s.892 2.407 1.017 2.573c.124.166 1.755 2.68 4.252 3.758.594.257 1.058.41 1.42.525.597.19 1.14.163 1.57.099.479-.072 1.472-.602 1.68-1.183.207-.581.207-1.079.145-1.183-.062-.104-.228-.166-.477-.29z" />

@@ -21,9 +21,8 @@ export function Hero() {
         {slides.map((s, idx) => (
           <div
             key={idx}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
-              idx === i ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute inset-0 transition-opacity duration-1000 ${idx === i ? "opacity-100" : "opacity-0"
+              }`}
             aria-hidden={idx !== i}
           >
             <img
@@ -33,9 +32,8 @@ export function Hero() {
               height={1088}
               decoding="async"
               fetchPriority={idx === 0 ? "high" : "auto"}
-              className={`h-full w-full object-cover brightness-[0.45] contrast-[1.08] ${
-                idx === i ? "animate-ken-burns" : ""
-              }`}
+              className={`h-full w-full object-cover brightness-[0.45] contrast-[1.08] ${idx === i ? "animate-ken-burns" : ""
+                }`}
             />
             {/* Deep Petrol overlay with subtle aqua and rose tones */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#0c3f50] via-[#0c3f50]/55 to-[#0c3f50]/70 backdrop-blur-[0.5px]" />
@@ -83,7 +81,7 @@ export function Hero() {
               </Link>
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#bfe3e0]/60 hover:bg-white/20 hover:-translate-y-0.5 active:translate-y-0 sm:px-6 sm:text-sm cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-xs font-semibold text-white backdrop-blur-md transition-all duration-300 hover:border-[#bfe3e0]/60 hover:bg-white/20 sm:px-6 sm:text-sm cursor-pointer shadow-sm"
               >
                 View Projects
                 <ChevronRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -97,11 +95,10 @@ export function Hero() {
                   key={idx}
                   aria-label={`Go to slide ${idx + 1}`}
                   onClick={() => go(idx)}
-                  className={`transition-all duration-300 cursor-pointer ${
-                    idx === i
-                      ? "h-1.5 w-7 rounded-full bg-[#ecd0c3] shadow-[0_0_12px_rgba(236,208,195,0.9)]"
-                      : "h-1.5 w-1.5 rounded-full bg-white/35 hover:bg-white/60"
-                  }`}
+                  className={`transition-all duration-300 cursor-pointer ${idx === i
+                    ? "h-1.5 w-7 rounded-full bg-[#ecd0c3] shadow-[0_0_12px_rgba(236,208,195,0.9)]"
+                    : "h-1.5 w-1.5 rounded-full bg-white/35 hover:bg-white/60"
+                    }`}
                 />
               ))}
             </div>
@@ -114,9 +111,8 @@ export function Hero() {
             {heroStats.map((stat, idx) => (
               <div
                 key={idx}
-                className={`card-glow-dark flex flex-col items-center justify-center rounded-xl sm:rounded-2xl border border-[#bfe3e0]/30 bg-[#0c3f50]/85 p-2 sm:p-2.5 lg:p-3 text-center shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md cursor-pointer ${
-                  idx === 4 ? "col-span-2 sm:col-span-1" : ""
-                }`}
+                className={`card-glow-dark flex flex-col items-center justify-center rounded-xl sm:rounded-2xl border border-[#bfe3e0]/30 bg-[#0c3f50]/85 p-2 sm:p-2.5 lg:p-3 text-center shadow-[0_8px_24px_rgba(0,0,0,0.3)] backdrop-blur-md cursor-pointer ${idx === 4 ? "col-span-2 sm:col-span-1" : ""
+                  }`}
               >
                 <span className="font-display text-lg sm:text-2xl lg:text-3xl font-normal text-[#ecd0c3] drop-shadow-[0_2px_12px_rgba(236,208,195,0.35)] leading-tight">
                   {stat.value}

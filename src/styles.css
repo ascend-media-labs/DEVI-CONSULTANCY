@@ -148,10 +148,26 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
-  body { font-family: var(--font-sans); overflow-x: hidden; }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
-  section[id] { scroll-margin-top: 5rem; }
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
 }
 
 @utility eyebrow {
@@ -183,6 +199,7 @@
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.38s ease, background-color 0.38s ease;
   transform: translateZ(0);
 }
+
 .glass-card::after {
   content: "";
   position: absolute;
@@ -191,12 +208,13 @@
   pointer-events: none;
   transition: opacity 0.38s ease;
 }
+
 .glass-card:hover {
-  transform: translateY(-7px);
   background: rgba(12, 46, 58, 0.95);
   border-color: rgba(207, 159, 138, 0.6) !important;
   box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.5), 0 0 24px 2px rgba(236, 208, 195, 0.3) !important;
 }
+
 .glass-card:hover::after {
   opacity: 0.95;
 }
@@ -212,6 +230,7 @@
   overflow: hidden;
   transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.38s ease;
 }
+
 .glass-float::after {
   content: "";
   position: absolute;
@@ -219,8 +238,8 @@
   background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, transparent 50%);
   pointer-events: none;
 }
+
 .glass-float:hover {
-  transform: translateY(-6px);
   border-color: rgba(22, 96, 121, 0.55) !important;
   box-shadow: 0 26px 52px -8px rgba(12, 63, 80, 0.22), 0 0 32px 5px rgba(191, 227, 224, 0.65), inset 0 1px 0 #ffffff !important;
 }
@@ -241,8 +260,8 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 24px rgba(12, 63, 80, 0.28);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .btn-petrol:hover {
-  transform: translateY(-2px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 14px 30px rgba(12, 63, 80, 0.4), 0 0 24px rgba(191, 227, 224, 0.5);
   background: linear-gradient(180deg, #207a9a, #0c3f50);
 }
@@ -263,8 +282,8 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 10px 24px rgba(207, 159, 138, 0.4);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .btn-rose:hover {
-  transform: translateY(-2px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 28px rgba(207, 159, 138, 0.55), 0 0 22px rgba(207, 159, 138, 0.55);
 }
 
@@ -285,32 +304,124 @@
   backdrop-filter: blur(10px);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .btn-outline-petrol:hover {
-  transform: translateY(-2px);
   background: #16414b;
   color: #effaf8;
   border-color: #cf9f8a;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 16px rgba(236, 208, 195, 0.3);
 }
 
-@keyframes fade-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@keyframes ken-burns { from { transform: scale(1); } to { transform: scale(1.08); } }
-@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
-@keyframes pulse-glow { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 0.75; transform: scale(1.08); } }
-@keyframes phone-ring {
-  0%, 65%, 100% { transform: rotate(0deg) scale(1); }
-  70%, 80% { transform: rotate(-15deg) scale(1.12); }
-  75%, 85% { transform: rotate(15deg) scale(1.12); }
-  90% { transform: rotate(0deg) scale(1.05); }
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-@utility animate-fade-up { animation: fade-up 0.8s cubic-bezier(.2,.7,.2,1) both; }
-@utility animate-ken-burns { animation: ken-burns 7s ease-out both; }
-@utility animate-float { animation: float 5s ease-in-out infinite; }
-@utility animate-pulse-glow { animation: pulse-glow 6s ease-in-out infinite; }
-@utility animate-phone-ring { animation: phone-ring 2.5s ease-in-out infinite; }
-@utility animate-marquee-left { display: flex; width: max-content; animation: marquee-left 30s linear infinite; }
-.animate-marquee-left:hover { animation-play-state: paused; }
+
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes phone-ring {
+
+  0%,
+  65%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  70%,
+  80% {
+    transform: rotate(-15deg) scale(1.12);
+  }
+
+  75%,
+  85% {
+    transform: rotate(15deg) scale(1.12);
+  }
+
+  90% {
+    transform: rotate(0deg) scale(1.05);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.8s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@utility animate-ken-burns {
+  animation: ken-burns 7s ease-out both;
+}
+
+@utility animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+@utility animate-phone-ring {
+  animation: phone-ring 2.5s ease-in-out infinite;
+}
+
+@utility animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+
+.animate-marquee-left:hover {
+  animation-play-state: paused;
+}
 
 /* Premium Card Glow Effect on Mouseover / Mouseout matching Pearl & Petrol */
 .card-glow {
@@ -319,7 +430,6 @@
 }
 
 .card-glow:hover {
-  transform: translateY(-7px);
   border-color: rgba(22, 96, 121, 0.55) !important;
   box-shadow: 0 24px 48px -10px rgba(12, 63, 80, 0.2), 0 0 32px 4px rgba(191, 227, 224, 0.6), 0 0 15px 2px rgba(22, 96, 121, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
@@ -330,7 +440,6 @@
 }
 
 .card-glow-dark:hover {
-  transform: translateY(-7px);
   border-color: rgba(191, 227, 224, 0.75) !important;
   background-color: rgba(12, 63, 80, 0.95) !important;
   box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.45), 0 0 35px 5px rgba(191, 227, 224, 0.45), 0 0 16px 2px rgba(207, 159, 138, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
@@ -341,6 +450,7 @@
   position: relative;
   overflow: hidden;
 }
+
 .section-glow-ambient::before {
   content: "";
   position: absolute;
@@ -354,6 +464,7 @@
   pointer-events: none;
   z-index: 0;
 }
+
 .section-glow-ambient::after {
   content: "";
   position: absolute;
@@ -371,13 +482,16 @@
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: #e2f0ee;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(12, 63, 80, 0.25);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #166079;
 }

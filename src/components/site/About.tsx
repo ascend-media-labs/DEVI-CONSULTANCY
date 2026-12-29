@@ -181,7 +181,7 @@ export function About({ isDedicatedPage = false }: AboutProps) {
               <div
                 key={c.name}
                 onClick={() => setSelectedConsultant(c)}
-                className="glass-card group flex flex-col justify-between p-4.5 sm:p-5.5 text-center rounded-[24px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer"
+                className="glass-card group flex flex-col justify-between p-4.5 sm:p-5.5 text-center rounded-[24px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/70 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:shadow-[0_24px_48px_rgba(0,0,0,0.5)] transition-all duration-300 cursor-pointer"
               >
                 <div>
                   {/* Avatar with circular glowing ring */}

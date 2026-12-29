@@ -222,7 +222,7 @@ export function WhyChooseUs() {
                 return (
                   <div
                     key={`${item.title}-${idx}`}
-                    className="w-[290px] shrink-0 p-5 rounded-[22px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:-translate-y-1 active:-translate-y-1 transition-all cursor-pointer"
+                    className="w-[290px] shrink-0 p-5 rounded-[22px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/70 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:shadow-[0_22px_44px_rgba(0,0,0,0.48)] transition-all cursor-pointer"
                   >
                     <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#16414b] text-[#ecd0c3] mb-3">
                       <Icon size={20} />
