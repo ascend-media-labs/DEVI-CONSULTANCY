@@ -1,11 +1,83 @@
+import { useEffect, useRef, useState } from "react";
 import { Calendar, Building, Trophy } from "lucide-react";
 import { achievements } from "./data";
 
 const iconMap = [Calendar, Building, Trophy];
 
-export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
+function CountUpValue({ value, active }: { value: string; active: boolean }) {
+  const match = value.match(/^(\d+)(.*)$/);
+  const target = match ? Number(match[1]) : 0;
+  const suffix = match ? match[2] : "";
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (!match) return;
+    if (!active) {
+      setCount(0);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      setCount(target);
+      return;
+    }
+
+    let rafId = 0;
+    const duration = target <= 20 ? 900 : 1600;
+    const start = performance.now();
+
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      // easeOutExpo for smooth deceleration at the target number
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setCount(Math.round(eased * target));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [active, target]);
+
+  if (!match) return <>{value}</>;
   return (
-    <section id="achievements" className="relative overflow-hidden bg-gradient-to-br from-[#166079] to-[#0c3f50] py-3 sm:py-4 lg:py-5 text-[#effaf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] scroll-mt-20">
+    <span className="tabular-nums">
+      {count}
+      {suffix}
+    </span>
+  );
+}
+
+export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="achievements"
+      className="relative overflow-hidden bg-gradient-to-br from-[#166079] to-[#0c3f50] py-3 sm:py-4 lg:py-5 text-[#effaf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] scroll-mt-20"
+    >
       {/* Subtle ambient lighting glows */}
       <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-[#bfe3e0]/15 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-[#ecd0c3]/15 blur-3xl" />
@@ -45,7 +117,7 @@ export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: bo
                   <Icon size={24} />
                 </div>
                 <p className="font-display text-4xl sm:text-5xl font-normal text-white">
-                  {item.value}
+                  <CountUpValue value={item.value} active={inView} />
                 </p>
                 <h3 className="mt-2 font-display text-lg sm:text-xl text-[#ecd0c3]">
                   {item.label}

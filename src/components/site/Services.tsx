@@ -1,254 +1,222 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  DraftingCompass,
-  Building2,
-  Layers,
-  FileSpreadsheet,
-  ClipboardCheck,
-  HardHat,
-  Compass,
-  KeyRound,
-  Check,
-  X,
-  ArrowRight,
-  Maximize2,
-} from "lucide-react";
+import { Plus, Minus, ArrowUpRight, ArrowRight, X, Maximize2 } from "lucide-react";
 import { services } from "./data";
 import { trackEvent } from "@/lib/analytics";
 
-const iconMap = {
-  DraftingCompass,
-  Building2,
-  Layers,
-  FileSpreadsheet,
-  ClipboardCheck,
-  HardHat,
-  Compass,
-  KeyRound,
-};
-
-type ServiceCategory = "All" | "Design" | "Engineering" | "Valuation" | "Construction";
-
 export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolean }) {
-  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
-  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [previewIndex, setPreviewIndex] = useState<number>(0);
+  const [prevIndex, setPrevIndex] = useState<number | null>(null);
   const [selectedService, setSelectedService] = useState<(typeof services)[number] | null>(null);
 
+  const handlePreview = (idx: number) => {
+    if (idx === previewIndex) return;
+    setPrevIndex(previewIndex);
+    setPreviewIndex(idx);
+  };
+
   useEffect(() => {
-    let timer: ReturnType<typeof setTimeout> | undefined;
     const handleHash = () => {
       if (typeof window !== "undefined" && window.location.hash) {
         const hash = window.location.hash.replace("#", "");
         if (hash.startsWith("service-")) {
-          setHighlightedId(hash);
-          clearTimeout(timer);
-          timer = setTimeout(() => setHighlightedId(null), 3500);
+          const idx = services.findIndex((s) => s.id === hash);
+          if (idx !== -1) {
+            setActiveIndex(idx);
+            setPrevIndex(null);
+            setPreviewIndex(idx);
+          }
         }
       }
     };
     handleHash();
     window.addEventListener("hashchange", handleHash);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("hashchange", handleHash);
-    };
+    return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  const getCategoryForService = (id: string): ServiceCategory => {
-    if (id.includes("architectural") || id.includes("interior")) return "Design";
-    if (id.includes("structural") || id.includes("planning") || id.includes("surveying")) return "Engineering";
-    if (id.includes("estimation") || id.includes("valuation")) return "Valuation";
-    if (id.includes("management") || id.includes("turnkey")) return "Construction";
-    return "Engineering";
-  };
-
-  const filteredServices =
-    activeCategory === "All"
-      ? services
-      : services.filter((s) => getCategoryForService(s.id) === activeCategory);
-
   return (
-    <section id="services" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 section-glow-ambient scroll-mt-20 text-[#effaf8]">
+    <section
+      id="services"
+      className="bg-[#0c3f50] py-8 sm:py-10 lg:py-12 section-glow-ambient scroll-mt-20 text-[#effaf8]"
+    >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
-        {/* Side Heading Header */}
-        <div className="mb-2.5 sm:mb-3">
-          <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-            {isDedicatedPage ? (
-              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-                Our Services
-              </h1>
-            ) : (
-              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
-                Our Services
-              </h2>
-            )}
-            <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
-            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
-              Expertise for every stage
-            </span>
-          </div>
-          <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5]/90 max-w-2xl">
-            Vastu-compliant architecture, robust structural engineering, precision bank valuations, and turnkey execution.
-          </p>
-        </div>
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14 lg:items-stretch">
+          {/* Left Column: Eyebrow, Heading, Subtitle & Active Service Preview Image */}
+          <div className="lg:col-span-5 flex flex-col">
+            <div className="shrink-0">
+              <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#cf9f8a]">
+                <span className="h-[1px] w-7 bg-[#cf9f8a]/70" />
+                <span>Our Services</span>
+              </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap items-center justify-start gap-2 sm:gap-2.5 mb-3 sm:mb-3.5">
-          {(["All", "Design", "Engineering", "Valuation", "Construction"] as const).map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${activeCategory === cat
-                ? "bg-gradient-to-b from-[#1a6c88] to-[#09222c] text-[#ecd0c3] border border-[#cf9f8a]/50 shadow-[0_8px_20px_rgba(0,0,0,0.35)]"
-                : "bg-[#09222c]/80 text-[#cfe8e5] border border-[#1f4650] hover:bg-[#16414b] hover:text-[#ecd0c3]"
-                }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+              {isDedicatedPage ? (
+                <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                  Expertise at every stage
+                </h1>
+              ) : (
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                  Expertise at every stage
+                </h2>
+              )}
 
-        {/* Services Cards Grid */}
-        <div className="grid gap-5 lg:gap-6 xl:gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredServices.map((s) => {
-            const Icon = iconMap[s.icon as keyof typeof iconMap] || Building2;
-            const isHighlighted = highlightedId === s.id;
-            const categoryName = getCategoryForService(s.id);
+              <p className="mt-3.5 text-xs sm:text-sm text-[#cfe8e5]/90 leading-relaxed max-w-md">
+                Vastu-compliant architecture, robust structural engineering, precision bank valuations, and turnkey execution.
+              </p>
+            </div>
 
-            return (
-              <article
-                key={s.title}
-                id={s.id}
-                onClick={() => {
-                  setSelectedService(s);
-                  trackEvent("service_view", { service_id: s.id, service_title: s.title });
-                }}
-                className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-[28px] bg-[#09222c]/90 border border-[#1f4650] hover:border-[#cf9f8a]/50 shadow-[0_16px_36px_rgba(0,0,0,0.35)] hover:shadow-[0_24px_50px_rgba(0,0,0,0.5)] hover:-translate-y-1.5 transition-all duration-300 cursor-pointer scroll-mt-24 isolate overflow-hidden ${isHighlighted
-                  ? "border-[#cf9f8a] ring-4 ring-[#ecd0c3]/40 shadow-[0_0_35px_rgba(207,159,138,0.5)]"
-                  : ""
-                  }`}
-              >
-                <div>
-                  {/* Top Photo Frame with Icon Overlay */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-slate-950 shadow-inner">
+            {/* Preview Card of Active / Hovered Service — entire card slides up smoothly */}
+            <div className="mt-6 flex-1 relative min-h-[240px] sm:min-h-[280px] lg:min-h-[340px]">
+              {services.map((s, idx) => {
+                const isActive = idx === previewIndex;
+                const isPrev = idx === prevIndex && prevIndex !== previewIndex;
+                return (
+                  <div
+                    key={s.id}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 overflow-hidden rounded-xl sm:rounded-2xl border border-[#1f4650] bg-[#09222c] shadow-[0_20px_44px_rgba(0,0,0,0.4)] will-change-transform ${
+                      isActive
+                        ? "opacity-100 translate-y-0 scale-100 z-20 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        : isPrev
+                          ? "opacity-0 -translate-y-4 scale-[1.01] z-10 pointer-events-none transition-all duration-500 ease-out"
+                          : "opacity-0 translate-y-10 scale-[0.98] z-0 pointer-events-none transition-none"
+                    }`}
+                  >
                     <img
                       src={s.image}
                       alt={`${s.title} in Karimnagar - Devi Consultancy Architects & Engineers`}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
+                      className="h-full w-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#09222c] via-transparent to-transparent opacity-70 group-hover:opacity-85 transition-opacity" />
-
-                    {/* Floating Category Pill */}
-                    <div className="absolute top-3 left-3 z-10">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0c3f50]/90 backdrop-blur-md border border-[#1f4650] text-[11px] font-semibold text-white tracking-wide shadow-sm">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#cf9f8a]" />
-                        {categoryName}
-                      </span>
-                    </div>
-
-                    {/* Floating Icon Badge */}
-                    <div className="absolute bottom-3 right-3 z-10 grid h-10 w-10 place-items-center rounded-2xl bg-[#0c3f50]/95 text-[#ecd0c3] shadow-md border border-[#1f4650] group-hover:bg-[#16414b] group-hover:text-white transition-all duration-300 group-hover:scale-105">
-                      <Icon size={19} />
-                    </div>
-
-                    {/* Hover Overlay with Action Button */}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-[2px]">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0c3f50]/95 border border-[#1f4650] px-3.5 py-1.5 text-xs font-bold text-[#ecd0c3] shadow-lg">
-                        <Maximize2 size={13} /> View Specifications
-                      </span>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09222c] via-[#09222c]/25 to-transparent" />
+                    <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#ecd0c3]">
+                          {String(idx + 1).padStart(2, "0")} · {s.title}
+                        </span>
+                        <p className="mt-0.5 text-xs text-[#cfe8e5]/85 line-clamp-1">
+                          {s.text}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedService(s)}
+                        className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#0c3f50]/90 border border-[#1f4650] px-2.5 py-1 text-[11px] font-semibold text-[#effaf8] hover:border-[#cf9f8a] hover:text-[#ecd0c3] transition-colors cursor-pointer"
+                      >
+                        <Maximize2 size={11} />
+                        <span>Specs</span>
+                      </button>
                     </div>
                   </div>
-
-                  {/* Title & Description */}
-                  <div className="pt-4 sm:pt-5">
-                    <h3 className="font-display text-xl xl:text-2xl text-white font-normal tracking-tight group-hover:text-[#ecd0c3] transition-colors leading-snug line-clamp-1">
-                      {s.title}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-[13px] text-[#cfe8e5]/90 leading-relaxed line-clamp-2 text-left h-10">
-                      {s.text}
-                    </p>
-
-                    {/* Key Specifications / Bullet Points */}
-                    <ul className="mt-4 space-y-2 text-xs text-[#cfe8e5] min-h-[84px] flex flex-col justify-start">
-                      {s.points?.slice(0, 3).map((point, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#16414b] text-[#ecd0c3] text-[10px] font-bold">
-                            ✓
-                          </span>
-                          <span className="leading-snug text-[#effaf8]">{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Bottom Action Row */}
-                <div className="mt-5 pt-3.5 border-t border-[#1f4650] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#ecd0c3] group-hover:text-white transition-colors">
-                    Explore full specifications
-                  </span>
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#16414b] text-[#ecd0c3] group-hover:bg-[#cf9f8a] group-hover:text-[#0c3f50] transition-all duration-300 group-hover:translate-x-1 shadow-xs">
-                    <ArrowRight size={13} />
-                  </span>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Signature Service Banner (.ft from reference design) */}
-        <div className="mt-4 sm:mt-5">
-          <div className="relative rounded-[28px] sm:rounded-[32px] bg-gradient-to-br from-[#1a6c88] to-[#0c3f50] p-5 sm:p-7 lg:p-9 text-[#effaf8] shadow-[0_24px_50px_rgba(12,63,80,0.25)] overflow-hidden isolate">
-            {/* Ambient glass highlight */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/15 via-transparent to-transparent" />
-
-            <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 items-center relative z-10">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[3px] text-[#ecd0c3]">
-                  Signature Service
-                </p>
-                <h2 className="mt-2 font-display text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">
-                  Interiors that feel <em className="not-italic text-[#ecd0c3]">effortlessly calm</em>
-                </h2>
-                <p className="mt-4 text-sm sm:text-base text-[#cfe8e5] leading-relaxed max-w-xl">
-                  Our interior designers work alongside our structural engineers, so every space is
-                  Vastu-compliant, practical and beautifully finished.
-                </p>
-                <div className="mt-6">
-                  <Link to="/contact" className="btn-rose">
-                    Plan My Interiors
-                    <ArrowRight size={16} />
-                  </Link>
-                </div>
-              </div>
-
-              <ul className="space-y-3.5 border-t lg:border-t-0 lg:border-l border-[#ecd0c3]/25 pt-6 lg:pt-0 lg:pl-8 text-sm sm:text-base text-[#effaf8]">
-                <li className="flex items-start gap-3">
-                  <span className="text-[#ecd0c3] font-bold">◇</span>
-                  <span>Bespoke space planning and functional zoning</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#ecd0c3] font-bold">◇</span>
-                  <span>Designer false ceilings and ambient lighting</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#ecd0c3] font-bold">◇</span>
-                  <span>Contemporary facade elevation and cladding</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-[#ecd0c3] font-bold">◇</span>
-                  <span>Premium material and hardware specifications</span>
-                </li>
-              </ul>
+                );
+              })}
             </div>
+          </div>
+
+          {/* Right Column: Numbered Accordion List (01 - 08) */}
+          <div className="lg:col-span-7 flex flex-col justify-between border-t border-[#1f4650]">
+            {services.map((s, idx) => {
+              const isOpen = idx === activeIndex;
+              const num = String(idx + 1).padStart(2, "0");
+
+              return (
+                <div
+                  key={s.id}
+                  id={s.id}
+                  onMouseEnter={() => handlePreview(idx)}
+                  onFocus={() => handlePreview(idx)}
+                  className="flex-1 flex flex-col justify-center border-b border-[#1f4650] scroll-mt-24 transition-colors"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => {
+                      const next = isOpen ? null : idx;
+                      setActiveIndex(next);
+                      handlePreview(idx);
+                      if (!isOpen) {
+                        trackEvent("service_view", {
+                          service_id: s.id,
+                          service_title: s.title,
+                        });
+                      }
+                    }}
+                    className="group flex w-full items-center justify-between gap-4 py-4 sm:py-5 text-left cursor-pointer"
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-5">
+                      <span className="font-mono text-xs font-semibold text-[#cf9f8a]/80">
+                        {num}
+                      </span>
+                      <h3
+                        className={`font-display text-lg sm:text-xl lg:text-[22px] font-medium tracking-tight transition-colors ${isOpen
+                          ? "text-[#ecd0c3]"
+                          : "text-white group-hover:text-[#ecd0c3]"
+                          }`}
+                      >
+                        {s.title}
+                      </h3>
+                    </div>
+
+                    <span
+                      className={`shrink-0 transition-colors ${isOpen
+                        ? "text-[#ecd0c3]"
+                        : "text-[#cfe8e5]/75 group-hover:text-[#ecd0c3]"
+                        }`}
+                      aria-hidden="true"
+                    >
+                      {isOpen ? <Minus size={18} /> : <Plus size={18} />}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="pl-8 sm:pl-10 pr-2 pb-5 sm:pb-6 space-y-3.5 animate-fade-in">
+                      <p className="text-xs sm:text-sm text-[#cfe8e5]/90 leading-relaxed max-w-xl">
+                        {s.text}
+                      </p>
+
+                      {s.points && s.points.length > 0 && (
+                        <ul className="flex flex-wrap gap-2 pt-0.5">
+                          {s.points.map((pt, pIdx) => (
+                            <li
+                              key={pIdx}
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#1f4650] bg-[#09222c]/80 px-3 py-1 text-[11px] font-medium text-[#cfe8e5]"
+                            >
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#cf9f8a]" />
+                              <span>{pt}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-5 pt-1">
+                        <Link
+                          to="/contact"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#cf9f8a] hover:text-[#ecd0c3] transition-colors"
+                        >
+                          <span>Enquire about this service</span>
+                          <ArrowUpRight size={14} />
+                        </Link>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedService(s)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#bfe3e0]/85 hover:text-white transition-colors cursor-pointer"
+                        >
+                          <Maximize2 size={12} />
+                          <span>View Specifications</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Service Modal */}
+      {/* Service Detail Modal */}
       {selectedService && (
         <div
           className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071921]/80 p-3 sm:p-5 backdrop-blur-md animate-fade-in"
@@ -272,7 +240,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
               <div className="relative min-h-[220px] lg:col-span-5 bg-slate-950 overflow-hidden lg:rounded-l-[32px]">
                 <img
                   src={selectedService.image}
-                  alt={selectedService.title}
+                  alt={`${selectedService.title} in Karimnagar - Devi Consultancy`}
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#09222c] via-[#09222c]/40 to-transparent" />
