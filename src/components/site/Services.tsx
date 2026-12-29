@@ -219,56 +219,56 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
       {/* Service Detail Modal */}
       {selectedService && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071921]/80 p-3 sm:p-5 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#071921]/80 p-2.5 sm:p-5 backdrop-blur-md animate-fade-in"
           onClick={() => setSelectedService(null)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="relative w-full max-w-4xl max-h-[86vh] overflow-y-auto rounded-[28px] sm:rounded-[32px] border border-[#1f4650] bg-[#0c3f50] text-[#effaf8] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] isolate"
+            className="relative w-full max-w-4xl max-h-[94dvh] sm:max-h-[88vh] overflow-y-auto no-scrollbar rounded-[24px] sm:rounded-[32px] border border-[#1f4650] bg-[#0c3f50] text-[#effaf8] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] isolate"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               aria-label="Close details"
               onClick={() => setSelectedService(null)}
-              className="absolute right-4 top-4 z-30 grid h-9 w-9 place-items-center rounded-full bg-[#16414b] text-[#ecd0c3] hover:bg-[#cf9f8a] hover:text-[#0c3f50] transition-all cursor-pointer shadow-xs"
+              className="absolute right-3 top-3 sm:right-4 sm:top-4 z-30 grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-[#16414b] text-[#ecd0c3] hover:bg-[#cf9f8a] hover:text-[#0c3f50] transition-all cursor-pointer shadow-xs"
             >
-              <X size={18} />
+              <X size={16} />
             </button>
 
             <div className="grid lg:grid-cols-12 items-stretch">
-              <div className="relative min-h-[220px] lg:col-span-5 bg-slate-950 overflow-hidden lg:rounded-l-[32px]">
+              <div className="relative h-28 sm:h-40 lg:h-auto lg:min-h-[220px] lg:col-span-5 bg-slate-950 overflow-hidden lg:rounded-l-[32px]">
                 <img
                   src={selectedService.image}
                   alt={`${selectedService.title} in Karimnagar - Devi Consultancy`}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#09222c] via-[#09222c]/40 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5">
-                  <span className="inline-flex items-center rounded-full bg-[#166079] px-3 py-1 text-xs font-bold text-[#ecd0c3] shadow-xs">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09222c] via-[#09222c]/45 to-transparent" />
+                <div className="absolute bottom-3 left-4 right-12 sm:bottom-5 sm:left-5 sm:right-5">
+                  <span className="inline-flex items-center rounded-full bg-[#166079] px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-bold text-[#ecd0c3] shadow-xs">
                     DEVI CONSULTANCY
                   </span>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-white">
+                  <h3 className="mt-1 sm:mt-2 font-display text-lg sm:text-2xl font-bold text-white leading-tight">
                     {selectedService.title}
                   </h3>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+              <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-[2px] text-[#ecd0c3]">
+                  <h4 className="text-[11px] sm:text-xs font-bold uppercase tracking-[2px] text-[#ecd0c3]">
                     Technical Overview
                   </h4>
-                  <p className="mt-2 text-xs sm:text-sm text-[#cfe8e5] leading-relaxed">
+                  <p className="mt-1.5 sm:mt-2 text-[11px] sm:text-sm text-[#cfe8e5] leading-snug sm:leading-relaxed">
                     {selectedService.detailedText || selectedService.text}
                   </p>
 
                   {selectedService.deliverables && (
-                    <div className="mt-4 rounded-2xl bg-[#09222c] border border-[#1f4650] p-4">
-                      <h4 className="text-xs font-bold uppercase tracking-[2px] text-[#ecd0c3] mb-2">
+                    <div className="mt-2.5 sm:mt-4 rounded-xl sm:rounded-2xl bg-[#09222c] border border-[#1f4650] p-3 sm:p-4">
+                      <h4 className="text-[11px] sm:text-xs font-bold uppercase tracking-[2px] text-[#ecd0c3] mb-1.5 sm:mb-2">
                         Deliverables &amp; Scope:
                       </h4>
-                      <ul className="space-y-1.5 text-xs text-[#effaf8]">
+                      <ul className="space-y-1 sm:space-y-1.5 text-[11px] sm:text-xs text-[#effaf8] leading-snug">
                         {selectedService.deliverables.map((d, idx) => (
                           <li key={idx} className="flex items-start gap-2">
                             <span className="text-[#cf9f8a] font-bold">◇</span>
@@ -280,17 +280,17 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                   )}
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#1f4650] flex items-center justify-end gap-3">
+                <div className="mt-3 sm:mt-6 pt-3 sm:pt-4 border-t border-[#1f4650] flex items-center justify-end gap-2.5 sm:gap-3">
                   <button
                     onClick={() => setSelectedService(null)}
-                    className="rounded-full border border-[#1f4650] px-5 py-2 text-xs font-semibold text-[#cfe8e5] hover:bg-[#16414b] cursor-pointer"
+                    className="rounded-full border border-[#1f4650] px-4 py-1.5 sm:px-5 sm:py-2 text-xs font-semibold text-[#cfe8e5] hover:bg-[#16414b] cursor-pointer whitespace-nowrap"
                   >
                     Close
                   </button>
                   <Link
                     to="/contact"
                     onClick={() => setSelectedService(null)}
-                    className="btn-petrol !py-2 !px-5 text-xs"
+                    className="btn-petrol !py-1.5 !px-4 sm:!py-2 sm:!px-5 text-xs whitespace-nowrap"
                   >
                     Book Consultation
                     <ArrowRight size={14} />
