@@ -56,7 +56,7 @@ export function Footer() {
     active: false,
   });
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = wordmarkRef.current?.getBoundingClientRect();
     if (!rect) return;
     setSpotlight({
@@ -73,7 +73,11 @@ export function Footer() {
   const footerLinks = navLinks.filter((l) => l.id !== "testimonials");
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-b from-[#09222c] via-[#071921] to-[#030d12] text-[#cfe8e5]">
+    <footer
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
+      className="relative overflow-hidden bg-gradient-to-b from-[#09222c] via-[#071921] to-[#030d12] text-[#cfe8e5]"
+    >
       {/* Top glowing gradient border line */}
       <div className="absolute top-0 inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#bfe3e0]/50 to-transparent" />
 
@@ -180,8 +184,6 @@ export function Footer() {
             {/* Compact Capital Glassy Blur Wordmark with Text-Only Light Focus Effect */}
             <div
               ref={wordmarkRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
               className="relative flex w-full items-center justify-center lg:justify-end lg:pr-4 py-1 select-none cursor-default"
             >
               <div className="relative inline-block text-center">
@@ -197,7 +199,7 @@ export function Footer() {
                   className="relative font-display text-2xl sm:text-4xl md:text-5xl lg:text-[44px] xl:text-[52px] 2xl:text-[58px] font-extrabold uppercase tracking-[0.14em] whitespace-nowrap bg-clip-text text-transparent transition-all duration-150"
                   style={{
                     backgroundImage: spotlight.active
-                      ? `radial-gradient(170px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.95), rgba(191,227,224,0.65) 45%, rgba(255,255,255,0.16) 80%)`
+                      ? `radial-gradient(280px circle at ${spotlight.x}px ${spotlight.y}px, rgba(255,255,255,0.98), rgba(191,227,224,0.72) 45%, rgba(255,255,255,0.16) 85%)`
                       : "linear-gradient(to bottom, rgba(255,255,255,0.42), rgba(191,227,224,0.22), rgba(255,255,255,0.08))",
                   }}
                 >
