@@ -20,29 +20,29 @@ export function Testimonials({
   return (
     <section
       id="testimonials"
-      className="bg-[#0c3f50] py-4 sm:py-6 lg:py-8 section-glow-ambient scroll-mt-20 text-[#effaf8]"
+      className="bg-[#faf8f5] py-4 sm:py-6 lg:py-8 scroll-mt-20 text-[#0b1c38]"
     >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
         <div className="mb-4 sm:mb-5">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
             {isDedicatedPage ? (
-              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">
                 Testimonials
               </h1>
             ) : (
-              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">
                 Testimonials
               </h2>
             )}
-            <span className="text-[#cf9f8a] text-base sm:text-lg font-light">
+            <span className="text-[#9e6b55] text-base sm:text-lg font-light">
               ·
             </span>
-            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#0c3f50] font-medium tracking-tight">
               {testimonialsData.sectionTitle}
             </span>
           </div>
-          <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5]/90 max-w-2xl">
+          <p className="mt-1 text-xs sm:text-sm text-[#475569] max-w-2xl">
             {testimonialsData.subtitle}
           </p>
         </div>

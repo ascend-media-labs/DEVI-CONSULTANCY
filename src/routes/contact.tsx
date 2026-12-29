@@ -29,7 +29,7 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#0c3f50] py-2 sm:py-3">
+    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#faf8f5] py-2 sm:py-3">
       <SeoSchema
         pageUrl={seo.url}
         pageTitle={seo.title}

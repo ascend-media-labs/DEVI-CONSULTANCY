@@ -14,7 +14,7 @@ export function Contact({ isDedicatedPage = false }: { isDedicatedPage?: boolean
   };
 
   return (
-    <section id="contact" className="bg-[#0c3f50] py-3 sm:py-4 lg:py-5 section-glow-ambient scroll-mt-20 text-[#effaf8]">
+    <section id="contact" className="bg-[#faf8f5] py-4 sm:py-5 lg:py-6 scroll-mt-20 text-[#effaf8]">
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Contact Container Matching Reference (.ct) */}
         <div className="rounded-[28px] sm:rounded-[32px] p-5 sm:p-7 lg:p-8 shadow-[0_24px_54px_rgba(0,0,0,0.35)] bg-[#09222c]/90 border border-[#1f4650]">

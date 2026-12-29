@@ -76,31 +76,27 @@ export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: bo
     <section
       ref={sectionRef}
       id="achievements"
-      className="relative overflow-hidden bg-gradient-to-br from-[#166079] to-[#0c3f50] py-3 sm:py-4 lg:py-5 text-[#effaf8] shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] scroll-mt-20"
+      className="relative overflow-hidden bg-[#faf8f5] py-4 sm:py-5 lg:py-6 text-[#0b1c38] scroll-mt-20"
     >
-      {/* Subtle ambient lighting glows */}
-      <div className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-[#bfe3e0]/15 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-20 -right-20 h-80 w-80 rounded-full bg-[#ecd0c3]/15 blur-3xl" />
-
       <div className="relative mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Side Heading Header */}
-        <div className="mb-2.5 sm:mb-3">
+        <div className="mb-3 sm:mb-4">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
             {isDedicatedPage ? (
-              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#bfe3e0] bg-clip-text text-transparent">
+              <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">
                 Our Achievements
               </h1>
             ) : (
-              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#bfe3e0] bg-clip-text text-transparent">
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">
                 Our Achievements
               </h2>
             )}
-            <span className="text-[#ecd0c3] text-base sm:text-lg font-light">·</span>
-            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+            <span className="text-[#9e6b55] text-base sm:text-lg font-light">·</span>
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#0c3f50] font-medium tracking-tight">
               Milestones that speak
             </span>
           </div>
-          <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5] max-w-2xl">
+          <p className="mt-1 text-xs sm:text-sm text-[#475569] max-w-2xl">
             Decades of dedicated service in building consultancy, structural stability, and infrastructure.
           </p>
         </div>
@@ -111,9 +107,9 @@ export function Achievements({ isDedicatedPage = false }: { isDedicatedPage?: bo
             return (
               <div
                 key={item.label}
-                className="card-glow-dark group relative flex flex-col items-center rounded-[24px] border border-white/20 bg-white/10 p-5 sm:p-6 text-center backdrop-blur-md shadow-[0_16px_36px_rgba(0,0,0,0.2)] cursor-pointer"
+                className="card-glow-dark group relative flex flex-col items-center rounded-[24px] border border-[#1f4650] bg-[#09222c]/95 p-5 sm:p-6 text-center shadow-[0_16px_36px_rgba(0,0,0,0.22)] cursor-pointer"
               >
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 text-[#ecd0c3] mb-4">
+                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#16414b] text-[#ecd0c3] mb-4">
                   <Icon size={24} />
                 </div>
                 <p className="font-display text-4xl sm:text-5xl font-normal text-white">

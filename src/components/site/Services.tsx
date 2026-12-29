@@ -38,35 +38,35 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
   return (
     <section
       id="services"
-      className="bg-[#0c3f50] py-8 sm:py-10 lg:py-12 section-glow-ambient scroll-mt-20 text-[#effaf8]"
+      className="bg-[#faf8f5] py-8 sm:py-10 lg:py-12 scroll-mt-20 text-[#0b1c38]"
     >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-14 lg:items-stretch">
           {/* Left Column: Eyebrow, Heading, Subtitle & Active Service Preview Image */}
           <div className="lg:col-span-5 flex flex-col">
             <div className="shrink-0">
-              <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#cf9f8a]">
-                <span className="h-[1px] w-7 bg-[#cf9f8a]/70" />
+              <div className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9e6b55]">
+                <span className="h-[1px] w-7 bg-[#9e6b55]/70" />
                 <span>Our Services</span>
               </div>
 
               {isDedicatedPage ? (
-                <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                <h1 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.08] text-[#0b1c38]">
                   Expertise at every stage
                 </h1>
               ) : (
-                <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.08] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                <h2 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-semibold tracking-tight leading-[1.08] text-[#0b1c38]">
                   Expertise at every stage
                 </h2>
               )}
 
-              <p className="mt-3.5 text-xs sm:text-sm text-[#cfe8e5]/90 leading-relaxed max-w-md">
+              <p className="mt-3.5 text-xs sm:text-sm text-[#475569] leading-relaxed max-w-md">
                 Vastu-compliant architecture, robust structural engineering, precision bank valuations, and turnkey execution.
               </p>
             </div>
 
-            {/* Preview Card of Active / Hovered Service — entire card slides up smoothly */}
-            <div className="mt-6 flex-1 relative min-h-[240px] sm:min-h-[280px] lg:min-h-[340px]">
+            {/* Preview Card of Active / Hovered Service — matches compact right column height */}
+            <div className="mt-4 flex-1 relative min-h-[220px] sm:min-h-[240px] lg:min-h-0">
               {services.map((s, idx) => {
                 const isActive = idx === previewIndex;
                 const isPrev = idx === prevIndex && prevIndex !== previewIndex;
@@ -74,13 +74,12 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                   <div
                     key={s.id}
                     aria-hidden={!isActive}
-                    className={`absolute inset-0 overflow-hidden rounded-xl sm:rounded-2xl border border-[#1f4650] bg-[#09222c] shadow-[0_20px_44px_rgba(0,0,0,0.4)] will-change-transform ${
-                      isActive
-                        ? "opacity-100 translate-y-0 scale-100 z-20 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                        : isPrev
-                          ? "opacity-0 -translate-y-4 scale-[1.01] z-10 pointer-events-none transition-all duration-500 ease-out"
-                          : "opacity-0 translate-y-10 scale-[0.98] z-0 pointer-events-none transition-none"
-                    }`}
+                    className={`absolute inset-0 overflow-hidden rounded-xl sm:rounded-2xl border border-[#1f4650] bg-[#09222c] shadow-[0_20px_44px_rgba(0,0,0,0.4)] will-change-transform ${isActive
+                      ? "opacity-100 translate-y-0 scale-100 z-20 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      : isPrev
+                        ? "opacity-0 -translate-y-4 scale-[1.01] z-10 pointer-events-none transition-all duration-500 ease-out"
+                        : "opacity-0 translate-y-10 scale-[0.98] z-0 pointer-events-none transition-none"
+                      }`}
                   >
                     <img
                       src={s.image}
@@ -115,7 +114,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
           </div>
 
           {/* Right Column: Numbered Accordion List (01 - 08) */}
-          <div className="lg:col-span-7 flex flex-col justify-between border-t border-[#1f4650]">
+          <div className="lg:col-span-7 flex flex-col justify-between border-t border-[#e5e0d8]">
             {services.map((s, idx) => {
               const isOpen = idx === activeIndex;
               const num = String(idx + 1).padStart(2, "0");
@@ -126,7 +125,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                   id={s.id}
                   onMouseEnter={() => handlePreview(idx)}
                   onFocus={() => handlePreview(idx)}
-                  className="flex-1 flex flex-col justify-center border-b border-[#1f4650] scroll-mt-24 transition-colors"
+                  className="border-b border-[#e5e0d8] scroll-mt-24 transition-colors"
                 >
                   <button
                     type="button"
@@ -142,16 +141,16 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                         });
                       }
                     }}
-                    className="group flex w-full items-center justify-between gap-4 py-4 sm:py-5 text-left cursor-pointer"
+                    className="group flex w-full items-center justify-between gap-4 py-3 sm:py-3.5 text-left cursor-pointer"
                   >
                     <div className="flex items-baseline gap-4 sm:gap-5">
-                      <span className="font-mono text-xs font-semibold text-[#cf9f8a]/80">
+                      <span className="font-mono text-xs font-semibold text-[#9e6b55]">
                         {num}
                       </span>
                       <h3
                         className={`font-display text-lg sm:text-xl lg:text-[22px] font-medium tracking-tight transition-colors ${isOpen
-                          ? "text-[#ecd0c3]"
-                          : "text-white group-hover:text-[#ecd0c3]"
+                          ? "text-[#0c3f50]"
+                          : "text-[#0b1c38] group-hover:text-[#0c3f50]"
                           }`}
                       >
                         {s.title}
@@ -160,8 +159,8 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
 
                     <span
                       className={`shrink-0 transition-colors ${isOpen
-                        ? "text-[#ecd0c3]"
-                        : "text-[#cfe8e5]/75 group-hover:text-[#ecd0c3]"
+                        ? "text-[#0c3f50]"
+                        : "text-[#475569] group-hover:text-[#0c3f50]"
                         }`}
                       aria-hidden="true"
                     >
@@ -171,7 +170,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
 
                   {isOpen && (
                     <div className="pl-8 sm:pl-10 pr-2 pb-5 sm:pb-6 space-y-3.5 animate-fade-in">
-                      <p className="text-xs sm:text-sm text-[#cfe8e5]/90 leading-relaxed max-w-xl">
+                      <p className="text-xs sm:text-sm text-[#334155] leading-relaxed max-w-xl">
                         {s.text}
                       </p>
 
@@ -180,7 +179,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                           {s.points.map((pt, pIdx) => (
                             <li
                               key={pIdx}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-[#1f4650] bg-[#09222c]/80 px-3 py-1 text-[11px] font-medium text-[#cfe8e5]"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#1f4650]/20 bg-[#09222c] px-3 py-1 text-[11px] font-medium text-[#effaf8]"
                             >
                               <span className="h-1.5 w-1.5 rounded-full bg-[#cf9f8a]" />
                               <span>{pt}</span>
@@ -192,7 +191,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                       <div className="flex flex-wrap items-center gap-5 pt-1">
                         <Link
                           to="/contact"
-                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#cf9f8a] hover:text-[#ecd0c3] transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0c3f50] hover:text-[#9e6b55] transition-colors"
                         >
                           <span>Enquire about this service</span>
                           <ArrowUpRight size={14} />
@@ -201,7 +200,7 @@ export function Services({ isDedicatedPage = false }: { isDedicatedPage?: boolea
                         <button
                           type="button"
                           onClick={() => setSelectedService(s)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#bfe3e0]/85 hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#475569] hover:text-[#0b1c38] transition-colors cursor-pointer"
                         >
                           <Maximize2 size={12} />
                           <span>View Specifications</span>

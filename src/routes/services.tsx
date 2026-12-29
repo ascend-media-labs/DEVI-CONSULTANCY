@@ -29,7 +29,7 @@ export const Route = createFileRoute("/services")({
 
 function ServicesPage() {
   return (
-    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#0c3f50]">
+    <div className="mt-20 min-h-[calc(100vh-5rem)] bg-[#faf8f5]">
       <SeoSchema
         pageUrl={seo.url}
         pageTitle={seo.title}

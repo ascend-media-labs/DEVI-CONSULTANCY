@@ -55,7 +55,7 @@ const processSteps = [
 
 export function WhyChooseUs() {
   return (
-    <section id="why-us" className="bg-[#0c3f50] py-4 sm:py-6 lg:py-8 overflow-hidden scroll-mt-20 text-[#effaf8]">
+    <section id="why-us" className="bg-[#faf8f5] py-4 sm:py-6 lg:py-8 overflow-hidden scroll-mt-20 text-[#0b1c38]">
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Section 1: Our Process — Premium Horizontal Banner Card */}
         <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-[#1f4650] bg-[#09222c]/95 shadow-[0_24px_54px_rgba(0,0,0,0.45)]">
@@ -202,19 +202,19 @@ export function WhyChooseUs() {
         {/* Section 2: Why Choose Us Reasons Marquee */}
         <div className="mt-5 sm:mt-6">
           <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mb-2 sm:mb-2.5">
-            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">
               Why Choose Us
             </h2>
-            <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
-            <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+            <span className="text-[#9e6b55] text-base sm:text-lg font-light">·</span>
+            <span className="font-display text-base sm:text-lg lg:text-xl text-[#0c3f50] font-medium tracking-tight">
               Committed to Quality, Precision &amp; Trust
             </span>
           </div>
 
           <div className="relative w-full overflow-hidden">
             {/* Edge fades */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#0c3f50] to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#0c3f50] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#faf8f5] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#faf8f5] to-transparent" />
 
             <div className="flex animate-marquee-left hover:[animation-play-state:paused] gap-5 py-3">
               {[...whyChooseUs, ...whyChooseUs].map((item, idx) => {

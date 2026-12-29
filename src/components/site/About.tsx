@@ -72,7 +72,7 @@ export function About({ isDedicatedPage = false }: AboutProps) {
     <section
       ref={sectionRef}
       id="about"
-      className="bg-[#0c3f50] py-4 sm:py-5 lg:py-6 section-glow-ambient scroll-mt-20 text-[#effaf8]"
+      className="bg-[#faf8f5] py-4 sm:py-5 lg:py-6 scroll-mt-20 text-[#0b1c38]"
     >
       <div className="mx-auto w-full max-w-[1280px] xl:max-w-[1400px] 2xl:max-w-[1520px] px-5 sm:px-8 lg:px-10 xl:px-12">
         {/* Top Row: Narrative (Left) & Vision/Mission (Right) */}
@@ -85,21 +85,21 @@ export function About({ isDedicatedPage = false }: AboutProps) {
           >
             <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3 mb-1">
               {isDedicatedPage ? (
-                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] text-[#0b1c38]">
                   About Us
                 </h1>
               ) : (
-                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15] text-[#0b1c38]">
                   About Us
                 </h2>
               )}
-              <span className="text-[#cf9f8a] text-lg sm:text-xl font-light">·</span>
-              <span className="font-display text-lg sm:text-xl lg:text-2xl text-[#cfe8e5] font-medium tracking-tight">
+              <span className="text-[#9e6b55] text-lg sm:text-xl font-light">·</span>
+              <span className="font-display text-lg sm:text-xl lg:text-2xl text-[#0c3f50] font-medium tracking-tight">
                 Building better lives since 2000
               </span>
             </div>
 
-            <div className="mt-3.5 space-y-2.5 text-sm sm:text-base leading-relaxed text-[#cfe8e5]/90 text-left">
+            <div className="mt-3.5 space-y-2.5 text-sm sm:text-base leading-relaxed text-[#334155] text-left">
               <p>
                 Devi Consultancy is one of the leading construction and consulting firms in
                 Karimnagar, recognized across Telangana for turning ideas into well-built,
@@ -163,15 +163,15 @@ export function About({ isDedicatedPage = false }: AboutProps) {
         <div id="team" className="mt-6 sm:mt-8 scroll-mt-24">
           <div className="mb-3 sm:mb-4">
             <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
-              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight bg-gradient-to-r from-white via-[#effaf8] to-[#ecd0c3] bg-clip-text text-transparent">
+              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#0b1c38]">
                 Leadership
               </h2>
-              <span className="text-[#cf9f8a] text-base sm:text-lg font-light">·</span>
-              <span className="font-display text-base sm:text-lg lg:text-xl text-[#cfe8e5] font-medium tracking-tight">
+              <span className="text-[#9e6b55] text-base sm:text-lg font-light">·</span>
+              <span className="font-display text-base sm:text-lg lg:text-xl text-[#0c3f50] font-medium tracking-tight">
                 The experts behind every project
               </span>
             </div>
-            <p className="mt-1 text-xs sm:text-sm text-[#cfe8e5]/90 max-w-2xl">
+            <p className="mt-1 text-xs sm:text-sm text-[#475569] max-w-2xl">
               Decades of structural precision, government-approved valuations, and turnkey project delivery.
             </p>
           </div>

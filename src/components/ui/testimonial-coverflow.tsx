@@ -316,7 +316,7 @@ export function TestimonialCoverflow({
       </div>
 
       <div className="relative mt-4 flex items-center gap-4">
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#16414b]">
+        <div className="h-1 flex-1 overflow-hidden rounded-full bg-[#e2ddd5]">
           <motion.div
             className="h-full rounded-full"
             style={{ width: progress, background: GRADIENT }}
@@ -336,7 +336,7 @@ export function TestimonialCoverflow({
                 className="block rounded-full"
                 animate={{
                   width: i === index ? 18 : 6,
-                  background: i === index ? "#effaf8" : "#1f4650",
+                  background: i === index ? "#0c3f50" : "#cbd5e1",
                 }}
                 style={{ height: 6 }}
                 transition={{ type: "spring", stiffness: 400, damping: 22 }}
