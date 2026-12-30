@@ -120,7 +120,7 @@ export function Navbar() {
           <li className="ml-1.5 shrink-0 lg:ml-2 xl:ml-3">
             <Link
               to="/contact"
-              className="btn-petrol whitespace-nowrap !py-2 !px-4 xl:!py-2.5 xl:!px-5 text-xs xl:text-sm"
+              className="btn-petrol whitespace-nowrap !py-2 !px-4 xl:!py-2.5 xl:!px-5 text-xs xl:text-sm !border-[1.5px] !border-[#bfe3e0]/80 hover:!border-[#bfe3e0] !shadow-[0_0_16px_rgba(191,227,224,0.3)] hover:!shadow-[0_0_22px_rgba(191,227,224,0.5)]"
             >
               Get a Quote
             </Link>
@@ -166,7 +166,7 @@ export function Navbar() {
             <Link
               to="/contact"
               onClick={() => setOpen(false)}
-              className="btn-petrol block w-full text-center cursor-pointer"
+              className="btn-petrol block w-full text-center cursor-pointer !border-[1.5px] !border-[#bfe3e0]/80 hover:!border-[#bfe3e0] !shadow-[0_0_16px_rgba(191,227,224,0.3)]"
             >
               Get a Quote
             </Link>

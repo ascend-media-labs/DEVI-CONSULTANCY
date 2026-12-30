@@ -170,7 +170,7 @@ export function Contact({ isDedicatedPage = false }: { isDedicatedPage?: boolean
                 <input
                   required
                   placeholder="Your full name"
-                  className="w-full rounded-[14px] border border-[#1f4650] bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/40 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/20"
+                  className="w-full rounded-[14px] border-[1.5px] border-[#bfe3e0]/45 hover:border-[#bfe3e0]/75 bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/45 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/25"
                 />
               </div>
 
@@ -182,7 +182,7 @@ export function Contact({ isDedicatedPage = false }: { isDedicatedPage?: boolean
                   required
                   type="tel"
                   placeholder="+91 94401 33003"
-                  className="w-full rounded-[14px] border border-[#1f4650] bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/40 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/20"
+                  className="w-full rounded-[14px] border-[1.5px] border-[#bfe3e0]/45 hover:border-[#bfe3e0]/75 bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/45 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/25"
                 />
               </div>
 
@@ -194,7 +194,7 @@ export function Contact({ isDedicatedPage = false }: { isDedicatedPage?: boolean
                   required
                   type="email"
                   placeholder="you@example.com"
-                  className="w-full rounded-[14px] border border-[#1f4650] bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/40 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/20"
+                  className="w-full rounded-[14px] border-[1.5px] border-[#bfe3e0]/45 hover:border-[#bfe3e0]/75 bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/45 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/25"
                 />
               </div>
 
@@ -206,7 +206,7 @@ export function Contact({ isDedicatedPage = false }: { isDedicatedPage?: boolean
                   required
                   rows={4}
                   placeholder="Tell us about your project requirements..."
-                  className="w-full rounded-[14px] border border-[#1f4650] bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/40 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/20 resize-none"
+                  className="w-full rounded-[14px] border-[1.5px] border-[#bfe3e0]/45 hover:border-[#bfe3e0]/75 bg-[#0c3f50] px-4 py-3 text-sm text-white placeholder:text-[#cfe8e5]/45 outline-none transition focus:border-[#ecd0c3] focus:ring-2 focus:ring-[#ecd0c3]/25 resize-none"
                 />
               </div>
 
